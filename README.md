@@ -24,7 +24,7 @@
 
 ## 方法
 
-设器件经过 $N$ 个截面，每个截面保留 $M$ 个模式。输入端各模式的复振幅 $\mathbf{a}_{\text{in}}$ 到输出端 $\mathbf{a}_{\text{out}}$ 的传输矩阵是
+设器件经过 $`N`$ 个截面，每个截面保留 $`M`$ 个模式。输入端各模式的复振幅 $`\mathbf{a}_{\text{in}}`$ 到输出端 $`\mathbf{a}_{\text{out}}`$ 的传输矩阵是
 
 $$
 \mathbf{T} = \mathbf{P}_N\,\mathbf{U}_{N-1}\,\mathbf{P}_{N-1}\cdots\mathbf{U}_1\,\mathbf{P}_1,
@@ -32,9 +32,9 @@ $$
 \mathbf{P}_k = \operatorname{diag}\!\left(e^{\,i k_0 n_{k,m} L_k}\right)
 $$
 
-其中 $k_0 = 2\pi/\lambda$ 是真空波数，$n_{k,m}$ 是第 $k$ 个截面第 $m$ 个模式的有效折射率（复数，虚部给出损耗），$L_k$ 是第 $k$ 段的长度，$\mathbf{U}_k$ 是第 $k$ 和第 $k+1$ 个截面之间的交界面矩阵。从模式 $n$ 到模式 $m$ 的功率传输是 $|T_{mn}|^2$。
+其中 $`k_0 = 2\pi/\lambda`$ 是真空波数，$`n_{k,m}`$ 是第 $`k`$ 个截面第 $`m`$ 个模式的有效折射率（复数，虚部给出损耗），$`L_k`$ 是第 $`k`$ 段的长度，$`\mathbf{U}_k`$ 是第 $`k`$ 和第 $`k+1`$ 个截面之间的交界面矩阵。从模式 $`n`$ 到模式 $`m`$ 的功率传输是 $`|T_{mn}|^2`$。
 
-交界面矩阵从相邻截面的模式重叠得到。左侧截面第 $n$ 个模式和右侧截面第 $m$ 个模式的重叠是
+交界面矩阵从相邻截面的模式重叠得到。左侧截面第 $`n`$ 个模式和右侧截面第 $`m`$ 个模式的重叠是
 
 $$
 O_{mn} = \frac{\tfrac14\displaystyle\int\left(\mathbf{E}^{L}_{n}\times\mathbf{H}^{R*}_{m} + \mathbf{E}^{R*}_{m}\times\mathbf{H}^{L}_{n}\right)\cdot\hat{\mathbf{x}}\;\mathrm{d}A}{\sqrt{N^{R}_{m}\,N^{L}_{n}}},
@@ -42,9 +42,9 @@ O_{mn} = \frac{\tfrac14\displaystyle\int\left(\mathbf{E}^{L}_{n}\times\mathbf{H}
 N = \tfrac12\,\mathrm{Re}\!\int\left(\mathbf{E}\times\mathbf{H}^{*}\right)\cdot\hat{\mathbf{x}}\;\mathrm{d}A
 $$
 
-其中 $\mathbf{E}$、$\mathbf{H}$ 是模式的电场和磁场，上标 $L$、$R$ 表示左侧和右侧截面，$\hat{\mathbf{x}}$ 是传播方向，积分在整个截面上做，$N$ 是该模式携带的功率。
+其中 $`\mathbf{E}`$、$`\mathbf{H}`$ 是模式的电场和磁场，上标 $`L`$、$`R`$ 表示左侧和右侧截面，$`\hat{\mathbf{x}}`$ 是传播方向，积分在整个截面上做，$`N`$ 是该模式携带的功率。
 
-直接用 $\mathbf{O}_k$ 连乘是不行的。截面四周用完美匹配层（PML）时，求出的 $M$ 个模式里大部分是计算窗口里的辐射模，它们之间在功率意义上并不正交，$\mathbf{O}_k$ 的奇异值会超过 1（我们的验证例里是 1.3–1.7），连乘一百多级以后结果发散。本项目的做法是把每个 $\mathbf{O}_k$ 换成离它最近的酉矩阵：
+直接用 $`\mathbf{O}_k`$ 连乘是不行的。截面四周用完美匹配层（PML）时，求出的 $`M`$ 个模式里大部分是计算窗口里的辐射模，它们之间在功率意义上并不正交，$`\mathbf{O}_k`$ 的奇异值会超过 1（我们的验证例里是 1.3–1.7），连乘一百多级以后结果发散。本项目的做法是把每个 $`\mathbf{O}_k`$ 换成离它最近的酉矩阵：
 
 $$
 \mathbf{O}_k = \mathbf{W}\,\boldsymbol{\Sigma}\,\mathbf{V}^{\dagger}
@@ -52,7 +52,7 @@ $$
 \mathbf{U}_k = \mathbf{W}\,\mathbf{V}^{\dagger}
 $$
 
-即对 $\mathbf{O}_k$ 做奇异值分解，丢掉奇异值 $\boldsymbol{\Sigma}$，只留两个酉因子的乘积。这样每个交界面都不凭空多出功率，也不丢功率；损耗只来自有效折射率的虚部。
+即对 $`\mathbf{O}_k`$ 做奇异值分解，丢掉奇异值 $`\boldsymbol{\Sigma}`$，只留两个酉因子的乘积。这样每个交界面都不凭空多出功率，也不丢功率；损耗只来自有效折射率的虚部。
 
 只算前向传播，不含反射。
 
