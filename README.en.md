@@ -26,31 +26,31 @@ Changing the length, redistributing the lengths of the sections, or choosing ano
 
 Let the device pass through $`N`$ cross-sections with $`M`$ modes kept in each. The transfer matrix from the input modal amplitudes $`\mathbf{a}_{\text{in}}`$ to the output amplitudes $`\mathbf{a}_{\text{out}}`$ is
 
-$$
+```math
 \mathbf{T} = \mathbf{P}_N\,\mathbf{U}_{N-1}\,\mathbf{P}_{N-1}\cdots\mathbf{U}_1\,\mathbf{P}_1,
 \qquad
-\mathbf{P}_k = \operatorname{diag}\!\left(e^{\,i k_0 n_{k,m} L_k}\right)
-$$
+\mathbf{P}_k = \mathrm{diag}\!\left(e^{\,i k_0 n_{k,m} L_k}\right)
+```
 
 where $`k_0 = 2\pi/\lambda`$ is the vacuum wavenumber, $`n_{k,m}`$ is the effective index of mode $`m`$ in cross-section $`k`$ (complex; the imaginary part gives the loss), $`L_k`$ is the length of cell $`k`$, and $`\mathbf{U}_k`$ is the interface matrix between cross-sections $`k`$ and $`k+1`$. The power transmission from mode $`n`$ to mode $`m`$ is $`|T_{mn}|^2`$.
 
 The interface matrix comes from the overlap between the modes of neighbouring cross-sections. The overlap between mode $`n`$ on the left and mode $`m`$ on the right is
 
-$$
+```math
 O_{mn} = \frac{\tfrac14\displaystyle\int\left(\mathbf{E}^{L}_{n}\times\mathbf{H}^{R*}_{m} + \mathbf{E}^{R*}_{m}\times\mathbf{H}^{L}_{n}\right)\cdot\hat{\mathbf{x}}\;\mathrm{d}A}{\sqrt{N^{R}_{m}\,N^{L}_{n}}},
 \qquad
 N = \tfrac12\,\mathrm{Re}\!\int\left(\mathbf{E}\times\mathbf{H}^{*}\right)\cdot\hat{\mathbf{x}}\;\mathrm{d}A
-$$
+```
 
 where $`\mathbf{E}`$ and $`\mathbf{H}`$ are the modal electric and magnetic fields, the superscripts $`L`$ and $`R`$ denote the left and right cross-sections, $`\hat{\mathbf{x}}`$ is the propagation direction, the integrals run over the whole cross-section, and $`N`$ is the power carried by the mode.
 
 Multiplying the raw $`\mathbf{O}_k`$ does not work. With perfectly matched layers (PML) around the cross-section, most of the $`M`$ modes are radiation modes of the simulation window. They are not power-orthogonal to each other, the singular values of $`\mathbf{O}_k`$ exceed 1 (1.3–1.7 in our validation case), and the product over a hundred-odd interfaces diverges. Here every $`\mathbf{O}_k`$ is replaced by the unitary matrix closest to it:
 
-$$
+```math
 \mathbf{O}_k = \mathbf{W}\,\boldsymbol{\Sigma}\,\mathbf{V}^{\dagger}
 \;\;\Longrightarrow\;\;
 \mathbf{U}_k = \mathbf{W}\,\mathbf{V}^{\dagger}
-$$
+```
 
 that is, take the singular value decomposition of $`\mathbf{O}_k`$, drop the singular values $`\boldsymbol{\Sigma}`$ and keep the product of the two unitary factors. Each interface then neither creates nor loses power; loss comes only from the imaginary part of the effective indices.
 
