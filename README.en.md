@@ -1,0 +1,146 @@
+# mode-library: a waveguide mode library with EME stitching outside the solver
+
+[中文](README.md)
+
+> **Status (2026-12-13)**: the method has been validated on one device and the first datasets are being generated. The repository currently holds documentation only; data and code will be added once they are cleaned up.
+
+## What problem this solves
+
+Simulating a slowly varying device with the eigenmode expansion (EME) method takes three steps:
+
+1. slice the device into many cells and solve the modes of each cross-section;
+2. compute the mode overlaps between neighbouring cells;
+3. multiply the propagation phases and the interface overlap matrices to obtain the transmission of the whole device.
+
+In our own design flows for thin-film lithium niobate and thin-film lithium tantalate devices, 75–89 % of the EME time goes into step 1. Yet the modes of the same cross-section shape on the same wafer are solved again and again, across devices and across sweeps.
+
+This project does step 1 once, ahead of time, and stores the result:
+
+- for a fixed wafer stack and cross-section shape, lay out a grid over the width (later also gap, bend radius, …) and solve the modes once per grid point with a finite-difference eigenmode (FDE) solver;
+- store only two things: the effective indices of the modes, and the overlap matrices between neighbouring grid points;
+- at design time a device is a path on the grid plus a length for every step, and its transmission is a matrix product. No solver call is needed.
+
+Changing the length, redistributing the lengths of the sections, or choosing another path only repeats the matrix product, which takes milliseconds, so it fits directly inside sweeps and optimisation loops.
+
+## Method
+
+Let the device pass through $N$ cross-sections with $M$ modes kept in each. The transfer matrix from the input modal amplitudes $\mathbf{a}_{\text{in}}$ to the output amplitudes $\mathbf{a}_{\text{out}}$ is
+
+$$
+\mathbf{T} = \mathbf{P}_N\,\mathbf{U}_{N-1}\,\mathbf{P}_{N-1}\cdots\mathbf{U}_1\,\mathbf{P}_1,
+\qquad
+\mathbf{P}_k = \operatorname{diag}\!\left(e^{\,i k_0 n_{k,m} L_k}\right)
+$$
+
+where $k_0 = 2\pi/\lambda$ is the vacuum wavenumber, $n_{k,m}$ is the effective index of mode $m$ in cross-section $k$ (complex; the imaginary part gives the loss), $L_k$ is the length of cell $k$, and $\mathbf{U}_k$ is the interface matrix between cross-sections $k$ and $k+1$. The power transmission from mode $n$ to mode $m$ is $|T_{mn}|^2$.
+
+The interface matrix comes from the overlap between the modes of neighbouring cross-sections. The overlap between mode $n$ on the left and mode $m$ on the right is
+
+$$
+O_{mn} = \frac{\tfrac14\displaystyle\int\left(\mathbf{E}^{L}_{n}\times\mathbf{H}^{R*}_{m} + \mathbf{E}^{R*}_{m}\times\mathbf{H}^{L}_{n}\right)\cdot\hat{\mathbf{x}}\;\mathrm{d}A}{\sqrt{N^{R}_{m}\,N^{L}_{n}}},
+\qquad
+N = \tfrac12\,\mathrm{Re}\!\int\left(\mathbf{E}\times\mathbf{H}^{*}\right)\cdot\hat{\mathbf{x}}\;\mathrm{d}A
+$$
+
+where $\mathbf{E}$ and $\mathbf{H}$ are the modal electric and magnetic fields, the superscripts $L$ and $R$ denote the left and right cross-sections, $\hat{\mathbf{x}}$ is the propagation direction, the integrals run over the whole cross-section, and $N$ is the power carried by the mode.
+
+Multiplying the raw $\mathbf{O}_k$ does not work. With perfectly matched layers (PML) around the cross-section, most of the $M$ modes are radiation modes of the simulation window. They are not power-orthogonal to each other, the singular values of $\mathbf{O}_k$ exceed 1 (1.3–1.7 in our validation case), and the product over a hundred-odd interfaces diverges. Here every $\mathbf{O}_k$ is replaced by the unitary matrix closest to it:
+
+$$
+\mathbf{O}_k = \mathbf{W}\,\boldsymbol{\Sigma}\,\mathbf{V}^{\dagger}
+\;\;\Longrightarrow\;\;
+\mathbf{U}_k = \mathbf{W}\,\mathbf{V}^{\dagger}
+$$
+
+that is, take the singular value decomposition of $\mathbf{O}_k$, drop the singular values $\boldsymbol{\Sigma}$ and keep the product of the two unitary factors. Each interface then neither creates nor loses power; loss comes only from the imaginary part of the effective indices.
+
+Only forward propagation is computed; reflections are not included.
+
+## How far it has been validated
+
+The test case is the taper section of a thin-film lithium tantalate polarization rotator: 125 width steps, 20 modes per cross-section, 1550 nm. Reference values come from the EME solver of Ansys Lumerical MODE. Every "difference" below is an absolute difference of a power transmission (a number between 0 and 1).
+
+| Comparison | Difference between stitching and the solver |
+|---|---|
+| The selected design, mode conversion efficiency | below 0.0001 |
+| Same structure, fundamental-mode through transmission | 0.0001 |
+| 9 control structures (3 structures at 0.9×, 1.0× and 1.1× length) | at most 0.0017 |
+| 3640 candidate structures at 3 lengths each, 10920 values | median 0.0002–0.0005; 99 % within 0.0031; maximum 0.021–0.026, on structures whose conversion efficiency is itself poor |
+
+Timing (measured on our desktop machines):
+
+| Approach | One structure |
+|---|---|
+| Solve the modes again in the solver, then propagate | about 27 minutes |
+| Reuse the solved modes in the solver, propagate only | about 4 s |
+| This project, matrix product in single-process Python | 1.0–1.5 ms |
+
+Two findings from building the library:
+
+- **Width step**: with 10 nm between neighbouring cross-sections, the largest difference over the 9 control structures above is 0.0013; with 20–30 nm it reaches 0.0025–0.0027; with 50 nm, 0.0046. The data therefore use one cross-section every 10 nm.
+- **Parallel mode solving**: for cross-sections of this size, giving one FDE job more threads does not make it faster. Running 32 single-threaded jobs at once on a 16-core, 32-thread desktop solves about 1500 cross-sections per hour, 10 times the single-job rate.
+
+## Scope and known limitations
+
+- So far validated only on a **slowly varying, nearly lossless taper of a single ridge waveguide**. Two-waveguide cross-sections, bends and other wafers each need a comparison against a known answer before use.
+- The nearest unitary matrix forces every interface to conserve power. **Structures whose key figure is radiation loss** (very steep tapers, facets, tight bends) will look better than they are. The steepest control structure in the validation already differs by 0.0017.
+- For structures close to a specification threshold, the stitched result and the solver result may fall on opposite sides of the threshold (about 5 % of our sample). **Re-check the final design once in a full solver.**
+- Each family of data is valid only for the layer stack, material model and wavelength recorded with it.
+
+## Data
+
+A family is one cross-section shape on one wafer stack. It lives in one folder containing:
+
+- `sections.npz`: the parameter of every cross-section on the grid (e.g. top width), the effective indices of its modes, and labels such as polarization fraction;
+- `overlaps.npz`: the overlap matrices between neighbouring cross-sections;
+- `family.json`: the full cross-section definition (layer thicknesses, etch depth, sidewall angle, material models), the wavelength, the solver version, and the settings read back from the solver;
+- `README.md`: a description of the family and its validation results.
+
+Mode fields are not stored: a single cross-section takes 10–24 MB. Regenerate them with the scripts in this repository when needed. The file format is final only when the first family is released.
+
+The first two families planned:
+
+| Family | Platform | Wavelength | Grid | Status |
+|---|---|---|---|---|
+| `lt600_ridge_1550` | X-cut thin-film lithium tantalate, 600 nm film, single ridge waveguide | 1550 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections | being generated |
+| `ln400_rib_1310` | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide | 1310 nm | published with the data | being generated |
+
+Material dispersion: lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* **36**, 1674, 1965); lithium niobate from the Sellmeier equations of Zelmon et al. (D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319, 1997).
+
+## How the library is maintained
+
+- Every family is generated by scripts that drive the solver. The scripts, the solver version and the settings read back from the solver are published with the data, so anyone can regenerate it.
+- Two checks before a release: first, the overlap matrices are recomputed from the exported mode fields with independently written code and compared with the stored values; second, a device with a known answer is recomputed from the family.
+- Data are versioned per family. Released data are never changed silently: a problem leads to a new version, and the changelog states what changed and by how much.
+- Files beyond the repository size limits go into Releases.
+
+## Contributing data and corrections
+
+Three kinds of contribution are welcome. All of them start with an Issue:
+
+- **Report an error**: a number disagrees with your result. Please state the family, the cross-section or device, how your reference was computed (solver, version, settings) and the size of the difference.
+- **Add data**: a new wafer, cross-section shape or wavelength. Please open an Issue first describing the layer stack, material models, wavelength and grid range; submit the generating script, the solver settings read back, and one comparison against a known answer with the data.
+- **Improve the method**: changes to the stitching code go through a Pull Request, with regression test results attached.
+
+Please do not submit process information you are not entitled to publish, or data whose origin cannot be stated.
+
+## Related work
+
+Precomputing modes and overlap integrals into a dataset and running the eigenmode expansion on that dataset has been published:
+
+> J. Song, Y.-I. Sohn, "Ultra-fast and accurate multimode waveguide design based on a dataset-based eigenmode expansion method," *Opt. Express* **33**(22), 46815 (2025). doi:[10.1364/OE.567425](https://doi.org/10.1364/OE.567425), arXiv:[2504.11801](https://arxiv.org/abs/2504.11801)
+
+The code in this repository was written independently and uses no code from that work.
+
+## Copyright and license
+
+Copyright © 2026 Bintomas and contributors.
+
+- Code is released under the [MIT License](LICENSE).
+- Data and documentation are released under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE-DATA): free to use, modify and redistribute, with attribution:
+
+> Bintomas, mode-library, https://github.com/Bintomas/mode-library
+
+The data are simulation results, not measurements, and are provided as is, without warranty of any kind.
+
+Ansys and Lumerical are trademarks of Ansys, Inc. This project is not affiliated with Ansys. The repository contains no Ansys software or files shipped with it; regenerating the data requires your own software license.
