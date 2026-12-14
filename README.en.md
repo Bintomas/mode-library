@@ -98,12 +98,13 @@ A family is one cross-section shape on one wafer stack. It lives in one folder c
 
 Mode fields are not stored: a single cross-section takes 10–24 MB. Regenerate them with the scripts in this repository when needed. The file format is final only when the first family is released.
 
-The first two families planned:
+Families published and planned:
 
 | Family | Platform | Wavelength | Grid | Status |
 |---|---|---|---|---|
 | `lt600_ridge_1550` | X-cut thin-film lithium tantalate, 600 nm film, single ridge waveguide | 1550 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections | being generated |
 | `ln400_rib_1310` | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide | 1310 nm | published with the data | being generated |
+| `ln400_strip200_1310` | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (200 nm thick) | 1310 nm | top width 0.2115–1.20 µm, non-uniform steps, 91 cross-sections; only the symmetry class that contains TE0 | published |
 
 Material dispersion: lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* **36**, 1674, 1965); lithium niobate from the Sellmeier equations of Zelmon et al. (D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319, 1997).
 

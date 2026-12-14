@@ -1,0 +1,286 @@
+{
+ "wavelength_nm": 1310,
+ "library_settings": {
+  "clamp_negative_imag": true,
+  "propagation": "one section per EME cell; the dwell length of a section is the length of its cell",
+  "description": "相邻截面的共轭重叠矩阵换成最近酉矩阵后连乘，传播时把有效折射率的负虚部置零。"
+ },
+ "eme_settings": {
+  "solver": "Ansys Lumerical 2025 R2 Eigenmode Expansion Solver Version 7.26.4175 (Linux 64bit)，沿 x 传播，波长 1310 nm。",
+  "geometry": "三段线性渐变，顶宽 0.21 → 0.30 → 0.60 → 1.20 µm，后接 1.20 µm 直段 5 µm。各格的模式只求一次，各长度由改变三段的长度后重新传播得到。",
+  "cells": "三段各 30 格，直段 1 格，共 91 格；连续变化截面（CVCS）子单元法。",
+  "modes": "每格 40 个模式。",
+  "boundaries": "竖直中面为反对称边界，其余三边 12 层 PML。窗口横向 16 µm，竖直 −5.9 至 4.7 µm（0 为细条顶面）。",
+  "mesh": "底网格 40 nm，conformal variant 1，细条覆盖网格竖直 5 nm、横向 10 nm。",
+  "energy_conservation": "none"
+ },
+ "channel_notes": "EME 的值取内部 S 矩阵里输出端 TE0 对输入端 TE0 的 |S|²；库外值取 |T[0,0]|²。两端的 TE0 都是第 0 列。",
+ "tapers": [
+  {
+   "widths_um": [
+    0.21,
+    0.3,
+    0.6,
+    1.2
+   ],
+   "input_mode": "TE0",
+   "output_modes": [
+    "TE0"
+   ],
+   "eme_cells": 91,
+   "summary": {
+    "combinations": 261,
+    "segment_length_ranges_um": [
+     [
+      10.0,
+      400.0
+     ],
+     [
+      10.0,
+      150.0
+     ],
+     [
+      5.0,
+      80.0
+     ]
+    ],
+    "all": {
+     "count": 261,
+     "abs_delta_median": 0.0003831901504842694,
+     "abs_delta_max": 0.004877082428840773
+    },
+    "first_and_second_segment_longer_than_10um": {
+     "count": 195,
+     "abs_delta_median": 0.0003223798846471171,
+     "abs_delta_max": 0.0012435636548850937
+    },
+    "first_or_second_segment_10um": {
+     "count": 66,
+     "abs_delta_median": 0.0021451133973721115,
+     "abs_delta_max": 0.004877082428840773,
+     "sign": "library higher than EME"
+    }
+   },
+   "comparison_note": "按总长排序后等间隔取出的组合，另加差最大的一组；lengths_um 是三段渐变各自的长度。",
+   "comparison": [
+    {
+     "lengths_um": [
+      10.0,
+      10.0,
+      5.0
+     ],
+     "library": [
+      0.9127682333595384
+     ],
+     "eme": [
+      0.9098316762329149
+     ],
+     "delta_library_minus_eme": [
+      0.0029365571266234403
+     ]
+    },
+    {
+     "lengths_um": [
+      10.0,
+      20.0,
+      55.0
+     ],
+     "library": [
+      0.93543296695374
+     ],
+     "eme": [
+      0.9336404835067654
+     ],
+     "delta_library_minus_eme": [
+      0.0017924834469745798
+     ]
+    },
+    {
+     "lengths_um": [
+      25.0,
+      70.0,
+      20.0
+     ],
+     "library": [
+      0.9793276338482613
+     ],
+     "eme": [
+      0.9795469679970507
+     ],
+     "delta_library_minus_eme": [
+      -0.00021933414878938517
+     ]
+    },
+    {
+     "lengths_um": [
+      120.0,
+      10.0,
+      20.0
+     ],
+     "library": [
+      0.9724407689027381
+     ],
+     "eme": [
+      0.9704527914543715
+     ],
+     "delta_library_minus_eme": [
+      0.0019879774483666512
+     ]
+    },
+    {
+     "lengths_um": [
+      120.0,
+      40.0,
+      20.0
+     ],
+     "library": [
+      0.9930109408854484
+     ],
+     "eme": [
+      0.993218465950239
+     ],
+     "delta_library_minus_eme": [
+      -0.0002075250647906035
+     ]
+    },
+    {
+     "lengths_um": [
+      60.0,
+      110.0,
+      55.0
+     ],
+     "library": [
+      0.9933467718470771
+     ],
+     "eme": [
+      0.9937840804572035
+     ],
+     "delta_library_minus_eme": [
+      -0.00043730861012636346
+     ]
+    },
+    {
+     "lengths_um": [
+      120.0,
+      70.0,
+      80.0
+     ],
+     "library": [
+      0.9959237243967193
+     ],
+     "eme": [
+      0.9962920066295766
+     ],
+     "delta_library_minus_eme": [
+      -0.0003682822328573421
+     ]
+    },
+    {
+     "lengths_um": [
+      220.0,
+      110.0,
+      5.0
+     ],
+     "library": [
+      0.9964980787519393
+     ],
+     "eme": [
+      0.9957602623213965
+     ],
+     "delta_library_minus_eme": [
+      0.0007378164305428259
+     ]
+    },
+    {
+     "lengths_um": [
+      220.0,
+      110.0,
+      55.0
+     ],
+     "library": [
+      0.9982308464004683
+     ],
+     "eme": [
+      0.9985383312435706
+     ],
+     "delta_library_minus_eme": [
+      -0.0003074848431022792
+     ]
+    },
+    {
+     "lengths_um": [
+      270.0,
+      130.0,
+      35.0
+     ],
+     "library": [
+      0.9984614404150782
+     ],
+     "eme": [
+      0.9987750499594973
+     ],
+     "delta_library_minus_eme": [
+      -0.00031360954441905786
+     ]
+    },
+    {
+     "lengths_um": [
+      270.0,
+      130.0,
+      80.0
+     ],
+     "library": [
+      0.9984380380378636
+     ],
+     "eme": [
+      0.9987631494483112
+     ],
+     "delta_library_minus_eme": [
+      -0.0003251114104476649
+     ]
+    },
+    {
+     "lengths_um": [
+      400.0,
+      150.0,
+      80.0
+     ],
+     "library": [
+      0.9983712532348221
+     ],
+     "eme": [
+      0.9990317281096295
+     ],
+     "delta_library_minus_eme": [
+      -0.0006604748748073597
+     ]
+    },
+    {
+     "lengths_um": [
+      10.0,
+      150.0,
+      5.0
+     ],
+     "library": [
+      0.9324928826209601
+     ],
+     "eme": [
+      0.9276158001921193
+     ],
+     "delta_library_minus_eme": [
+      0.004877082428840773
+     ]
+    }
+   ]
+  }
+ ],
+ "independent_overlap_check": {
+  "interfaces_one_based": [
+   1,
+   45,
+   90
+  ],
+  "max_abs_elementwise_difference": 4.8e-10,
+  "note": "用另一套独立写的代码从导出的模式场重算；其余交界面的模式场没有保留。"
+ }
+}
