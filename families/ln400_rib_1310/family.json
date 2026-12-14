@@ -1,0 +1,214 @@
+{
+  "format_version": 1,
+  "family": "ln400_rib_1310",
+  "description": "X-cut LiNbO3 400 nm film, 200 nm rib on a 200 nm slab (slab not etched through), SiO2 top cladding, single rib waveguide, top width swept",
+  "wavelength_m": 1.31e-06,
+  "width_um": [
+    0.18,
+    8.0
+  ],
+  "width_step_um": 0.01,
+  "n_sections": 783,
+  "n_modes": 36,
+  "ln_xyz": [
+    2.21996725088,
+    2.145121052551,
+    2.21996725088
+  ],
+  "ln_slab_xyz": [
+    2.21996725088,
+    2.145121052551,
+    2.21996725088
+  ],
+  "ln_axes": "x = propagation (crystal Y, n_o), y = horizontal (crystal Z, n_e), z = vertical (crystal X, n_o)",
+  "ln_material_source": {
+    "path": "LN_Zelmon_1250_1370nm.csv",
+    "sha256": "d679a1e3b09c64f88d7b32b553aef8d02298cf93df1bd2c790ff37975ca2f2e4"
+  },
+  "ln_material_reference": "Zelmon 1997 via refractiveindex.info",
+  "oxide_index": [
+    1.4468043175527274,
+    0.0
+  ],
+  "oxide_source": "Malitson 1965 Sellmeier at 1310 nm (constant index)",
+  "silicon_index": [
+    3.5068525745481187,
+    0.0
+  ],
+  "silicon_note": "Si (Silicon) - Palik; below z = -4.7 um, outside the solver window",
+  "above_cladding": {
+    "material": "<Object defined dielectric>",
+    "index": "1.0",
+    "note": "FDE background; air above the cladding top"
+  },
+  "layers": {
+    "Si": {
+      "material": "silicon",
+      "mesh order": 5.0,
+      "y span": 2.9999999999999997e-05,
+      "z min": -6e-06,
+      "z max": -4.699999999999999e-06,
+      "thickness_m": 1.300000000000001e-06
+    },
+    "BOX": {
+      "material": "oxide",
+      "mesh order": 4.0,
+      "y span": 2.9999999999999997e-05,
+      "z min": -4.7e-06,
+      "z max": 0.0,
+      "thickness_m": 4.7e-06
+    },
+    "slab": {
+      "material": "LN_slab",
+      "mesh order": 2.0,
+      "y span": 2.9999999999999997e-05,
+      "z min": 0.0,
+      "z max": 2e-07,
+      "thickness_m": 2e-07
+    },
+    "cladding": {
+      "material": "oxide",
+      "mesh order": 4.0,
+      "y span": 2.9999999999999997e-05,
+      "z min": 1.9999999999999978e-07,
+      "z max": 3.3999999999999996e-06,
+      "thickness_m": 3.2e-06
+    },
+    "ridge": {
+      "material": "LN_rib",
+      "z min": 2e-07,
+      "z max": 4e-07,
+      "sidewall_deg": 70.0,
+      "thickness_m": 2e-07,
+      "mesh order": 2.0,
+      "bottom_minus_top_width_um": 0.14558809370648101
+    }
+  },
+  "sidewall_deg": 70.0,
+  "sidewall_deg_last_section": 70.00000000000001,
+  "solver": {
+    "solver type": "2D X normal",
+    "x": 0.0,
+    "y": 0.0,
+    "y span": 1.45e-05,
+    "z min": -2.0000000000000003e-06,
+    "z max": 4e-06,
+    "dy": 8e-08,
+    "dz": 8e-08,
+    "define y mesh by": "maximum mesh step",
+    "define z mesh by": "maximum mesh step",
+    "mesh refinement": "conformal variant 1",
+    "y min bc": "PML",
+    "y max bc": "PML",
+    "z min bc": "PML",
+    "z max bc": "PML",
+    "pml layers": 12.0,
+    "background material": "<Object defined dielectric>",
+    "index": "1.0"
+  },
+  "mesh": {
+    "override x mesh": 0.0,
+    "override y mesh": 1.0,
+    "override z mesh": 1.0,
+    "set maximum mesh step": 1.0,
+    "dy": 1e-08,
+    "dz": 1e-08,
+    "y": 0.0,
+    "y span": 1.12e-05,
+    "z min": -1e-07,
+    "z max": 5e-07,
+    "y min": -5.6e-06,
+    "y max": 5.6e-06
+  },
+  "analysis": {
+    "wavelength": 1.31e-06,
+    "number of trial modes": 36.0,
+    "search": "near n",
+    "use max index": 1.0,
+    "automatically remove pml modes": 0.0,
+    "automatically remove pml modes, read back after the solve": [
+      0.0
+    ],
+    "modes found per section": [
+      36
+    ]
+  },
+  "field_grid": {
+    "y": {
+      "samples": 1193,
+      "bounds_m": [
+        -8.114285714285714e-06,
+        8.11428571428574e-06
+      ],
+      "step_range_m": [
+        9.999999999913507e-09,
+        7.857142857151482e-08
+      ]
+    },
+    "z": {
+      "samples": 159,
+      "bounds_m": [
+        -2.870833333333333e-06,
+        4.874999999999978e-06
+      ],
+      "step_range_m": [
+        9.999999999999692e-09,
+        7.954545454545467e-08
+      ]
+    }
+  },
+  "colors_rgba": {
+    "LN_rib": [
+      0.820004577706569,
+      0.220004577706569,
+      0.179995422293431,
+      1.0
+    ],
+    "LN_slab": [
+      0.14999618524452582,
+      0.6500038147554742,
+      0.3600061036087587,
+      1.0
+    ],
+    "oxide": [
+      0.2,
+      0.5000076295109483,
+      0.8500038147554742,
+      0.14999618524452582
+    ],
+    "silicon": [
+      0.5000076295109483,
+      0.5000076295109483,
+      0.5000076295109483,
+      0.10000762951094835
+    ]
+  },
+  "version": "7.27.4413",
+  "generated_at": "2026-12-14T13:30:11.830382+08:00",
+  "generator_git_commit": "61de83884687efbbc62367d752227839fece65a3",
+  "generator_sha256": {
+    "src/ln400.py": "35395a0743133610a11fcaf71ded64dc377e5931dd37a5157b6883393da73185",
+    "src/pool.py": "160947eadfdf4d1278bc446e13adbff1339f8c89ce8e8f11f6f26a7c8e39a14e",
+    "src/procs.py": "a0c3379eaafa6f58921dc70d2b45f1c18b1f2ee5f086bda2bd11b26d03ea4d49",
+    "src/overlaps.py": "39f2704ae8eaf8507d8938a9f2e7cb1f4f31a4b0e7578dd203d7ca15db2ac92d",
+    "src/finalize.py": "d5aadd5d0332483abec902bb6c1e7ddb7b9330035a8414bedcb3fe511fae7211",
+    "src/make_validation.py": "6968bb8d5c184d31169e9c9c62d2ed1d0559ed2faef45942316c5c40cd79390e",
+    "src/mesh_phase.py": "798b15cac2722dcc667a904e20cb5b0a9d25e8fedfe7d517ca4e461e6b872ef6",
+    "src/make_readme.py": "25347a36bb98b8dd5a0a73c5a34289f5f344ee213f8fe5a8aec595108ae94eff",
+    "specs/family.json": "962e9c657c058ef460455825a9e44135bd09a15b359a35364096ed5cb0d9a1d8"
+  },
+  "uniformity": {
+    "sections_read_back": 783,
+    "sections_with_different_settings": 0,
+    "rib_readback_mismatches": 0,
+    "distinct_field_grids": 1
+  },
+  "sha256": {
+    "sections.npz": "e12c465cc3dec753a81d69467ffb97b504a64fa646376b7898acf145b6c2bc28",
+    "overlaps.npz": "7c233d06ff95a5bbff3cd4e7751a5a3fa10fa0d71d6a9bb01b3ddc28840ff252",
+    "README.md": "28f324a5b0b67ef80e4b033be019decfe9310c55d91e049b74820a6fd2336e3c",
+    "validation.json": "ac12686eee0231973fb44b881ee030f601147cc0b0bb44da94f06a339bee1347",
+    "family.json": "32f41acab9c1b147e3893c13fc23cb91f76124356099ddbb0efdd3bd4dc0b5b3"
+  },
+  "self_sha256_serialization": "UTF-8 JSON, indent=2, ensure_ascii=False, LF, trailing newline, omit sha256.family.json"
+}

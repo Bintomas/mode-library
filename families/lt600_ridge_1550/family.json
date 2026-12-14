@@ -1,0 +1,172 @@
+{
+  "format_version": 1,
+  "family": "lt600_ridge_1550",
+  "wavelength_m": 1.55e-06,
+  "width_um": [
+    0.18,
+    8.0
+  ],
+  "width_step_um": 0.01,
+  "n_sections": 783,
+  "n_modes": 32,
+  "lt_xyz": [
+    2.11895,
+    2.1228,
+    2.11895
+  ],
+  "lt_material_source": {
+    "path": "LT_Bond_1965_simulation_k0_1500_1600nm.csv",
+    "sha256": "747a04b5649c09e596e16be05aae30ce68934bb8dba60dbdc3aa84a26aed7281"
+  },
+  "layers": {
+    "Si": {
+      "material": "silicon",
+      "mesh order": 5.0,
+      "y span": 2.2499999999999998e-05,
+      "z min": -6e-06,
+      "z max": -4.699999999999999e-06,
+      "thickness_m": 1.300000000000001e-06
+    },
+    "BOX": {
+      "material": "oxide",
+      "mesh order": 4.0,
+      "y span": 2.2499999999999998e-05,
+      "z min": -4.7e-06,
+      "z max": 0.0,
+      "thickness_m": 4.7e-06
+    },
+    "slab": {
+      "material": "LT_slab",
+      "mesh order": 2.0,
+      "y span": 2.2499999999999998e-05,
+      "z min": 0.0,
+      "z max": 3e-07,
+      "thickness_m": 3e-07
+    },
+    "cladding": {
+      "material": "oxide",
+      "mesh order": 4.0,
+      "y span": 2.2499999999999998e-05,
+      "z min": 3.000000000000001e-07,
+      "z max": 1.6e-06,
+      "thickness_m": 1.2999999999999998e-06
+    },
+    "ridge": {
+      "material": "LT_ridge",
+      "z min": 3e-07,
+      "z max": 6e-07,
+      "sidewall_deg": 70.0,
+      "thickness_m": 3e-07
+    }
+  },
+  "sidewall_deg": 70.0,
+  "solver": {
+    "solver type": "2D X normal",
+    "x": 0.0,
+    "y": 0.0,
+    "y span": 2.05e-05,
+    "z min": -2e-06,
+    "z max": 2.6e-06,
+    "dy": 8e-08,
+    "dz": 8e-08,
+    "define y mesh by": "maximum mesh step",
+    "define z mesh by": "maximum mesh step",
+    "mesh refinement": "conformal variant 1",
+    "y min bc": "PML",
+    "y max bc": "PML",
+    "z min bc": "PML",
+    "z max bc": "PML",
+    "pml layers": 12.0
+  },
+  "mesh": {
+    "dy": 1e-08,
+    "dz": 1e-08,
+    "y span": 1.13e-05,
+    "z min": -1e-07,
+    "z max": 7e-07,
+    "y min": -5.65e-06,
+    "y max": 5.65e-06,
+    "override x mesh": 0.0,
+    "override y mesh": 1.0,
+    "override z mesh": 1.0
+  },
+  "analysis": {
+    "wavelength": 1.55e-06,
+    "number of trial modes": 32.0,
+    "search": "near n",
+    "use max index": 1.0,
+    "automatically remove pml modes": 0.0
+  },
+  "field_grid": {
+    "y": {
+      "samples": 1277,
+      "bounds_m": [
+        -1.1122413793103441e-05,
+        1.1122413793103628e-05
+      ],
+      "step_range_m": [
+        9.999999999911813e-09,
+        7.931034482765587e-08
+      ]
+    },
+    "z": {
+      "samples": 159,
+      "bounds_m": [
+        -2.8708333333333327e-06,
+        3.470833333333347e-06
+      ],
+      "step_range_m": [
+        9.99999999999948e-09,
+        7.916666666666789e-08
+      ]
+    }
+  },
+  "colors_rgba": {
+    "LT_ridge": [
+      0.820004577706569,
+      0.220004577706569,
+      0.179995422293431,
+      1.0
+    ],
+    "LT_slab": [
+      0.14999618524452582,
+      0.6500038147554742,
+      0.3600061036087587,
+      1.0
+    ],
+    "oxide": [
+      0.2,
+      0.5000076295109483,
+      0.8500038147554742,
+      0.14999618524452582
+    ],
+    "silicon": [
+      0.5000076295109483,
+      0.5000076295109483,
+      0.5000076295109483,
+      0.10000762951094835
+    ]
+  },
+  "version": "7.27.4413",
+  "generated_at": "2026-12-14T12:53:31.549485+08:00",
+  "generator_git_commit": "6c92ceb91f8e8f063c5b9d7b09ddf0e62737edf0",
+  "generator_sha256": {
+    "src/batch.py": "369840521dad27ef0fc6283e15c2b6216c8cc941c4d4a06d0ec17509eeae5692",
+    "src/fde.py": "ef412778fc974a80d78abcf14d39038d946efea5dab546e4fc9db45625b1be62",
+    "src/overlaps.py": "9c3830efe56ed0b0799e243f3ada9183408368038ff686eb05aa1fb5e557d19e",
+    "src/runtime.py": "6e22bd0c9b077bd4ff9a3a4cb4db729a27892401890c2d7a8d730a2c03dd7a2d",
+    "src/stitch.py": "64a8fc383c49c5491ac5fc3391a61e962f69fd1f9c58bcee01e8bbe1bb3f6ad3",
+    "src/mesh_pilot.py": "60afa3d6167e11fe438b21a644e81b0fb36971139f6fb39d488faba4e699597f",
+    "src/remesh.py": "9263ace4fab4bd83cfbee3c62f9da4edae5bdb47190a904a5cb987a85bc1e411",
+    "src/mesh_phase.py": "637a5b93f74dce5020bf2e6fd79459cfa7a504f8d6e67d862d5af33c0323d8cb",
+    "src/family_release.py": "20ab7a127345a63c4d2ee308f0b693e36e0caf0df87d28d31d5f4ff92dc81ff5"
+  },
+  "sha256": {
+    "sections.npz": "2d9ed941d811ca01f046525fe5fdb2ee65a1071683a09273d9799bf2c7a357c1",
+    "overlaps.npz": "807e4fc9293e13c350eaab0ae8354e8023b9e7aead7648cc9f139fd2e913f09c",
+    "README.md": "4d9c3251b1eea33fb224c2a9cd8b5a78089854b0dfa3b345bbe698c6189de6fc",
+    "validation.json": "67284443a064f35eca803c9dccc923417117ca7b26228a1ade0ed88f9cbb3411",
+    "family.json": "964eac3aba808ea51d4b5c5368a3c214ad2c5c407859c1c53234b278e437eb62"
+  },
+  "self_sha256_serialization": "UTF-8 JSON, indent=2, ensure_ascii=False, LF, trailing newline, omit sha256.family.json"
+}

@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-> **Status (2026-12-13)**: the method has been validated on one device and the first datasets are being generated. The repository currently holds documentation only; data and code will be added once they are cleaned up.
+> **Status (2026-12-14)**: three families, `lt600_ridge_1550`, `ln400_rib_1310` and `ln400_strip200_1310`, and the `modelib` package are released.
 
 ## What problem this solves
 
@@ -56,6 +56,26 @@ that is, take the singular value decomposition of $`\mathbf{O}_k`$, drop the sin
 
 Only forward propagation is computed; reflections are not included.
 
+## How to use it
+
+```python
+from modelib import load_family
+
+family = load_family("families/lt600_ridge_1550")
+path = [(0.0, 1.00), (40.0, 4.00)]       # (position along the device, top width) in µm; linear taper between points
+matrix = family.transmission(path)        # transfer matrix, one matrix product
+print(family.bound_modes(4.00))           # bound modes at this width: name -> column
+power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
+```
+
+The package depends only on NumPy. Repository layout:
+
+| Directory | Contents |
+|---|---|
+| `modelib/` | the package: load a family, multiply along a path, look up modes by name |
+| `families/` | data, one folder per family |
+| `tests/` | self-checks: `python -m unittest tests.test_modelib tests.test_family_lt600 tests.test_family_ln400` |
+
 ## How far it has been validated
 
 The test case is the taper section of a thin-film lithium tantalate polarization rotator: 125 width steps, 20 modes per cross-section, 1550 nm. Reference values come from the EME solver of Ansys Lumerical MODE. Every "difference" below is an absolute difference of a power transmission (a number between 0 and 1).
@@ -75,6 +95,13 @@ Timing (measured on our desktop machines):
 | Reuse the solved modes in the solver, propagate only | about 4 s |
 | This project, matrix product in single-process Python | 1.0–1.5 ms |
 
+The two ridge-waveguide families were each compared again before release. "Slope" is the change in top width of a linear taper divided by its length; "difference" is again the absolute difference in power transmission. The point-by-point numbers are in each family's `README.md` and `validation.json`.
+
+| Family | Reference | Structures | Result |
+|---|---|---|---|
+| `lt600_ridge_1550` | 3D FDTD (core override mesh 40/20/20 nm) | three linear tapers (0.50 → 4.00, 1.00 → 4.00, 0.18 → 1.00 µm), 4 lengths each, slopes 0.008–0.7 | slope ≤ 0.09: difference ≤ 0.0019; 0.15–0.175: ≤ 0.0066; 0.30–0.35: up to 0.020; 0.60–0.70: up to 0.037 |
+| `ln400_rib_1310` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.00005; TM0 → TM0: ≤ 0.0017; TM0 → TE1: ≤ 0.0017 |
+
 Two findings from building the library:
 
 - **Width step**: with 10 nm between neighbouring cross-sections, the largest difference over the 9 control structures above is 0.0013; with 20–30 nm it reaches 0.0025–0.0027; with 50 nm, 0.0046. The data therefore use one cross-section every 10 nm.
@@ -82,8 +109,11 @@ Two findings from building the library:
 
 ## Scope and known limitations
 
-- So far validated only on a **slowly varying, nearly lossless taper of a single ridge waveguide**. Two-waveguide cross-sections, bends and other wafers each need a comparison against a known answer before use.
-- The nearest unitary matrix forces every interface to conserve power. **Structures whose key figure is radiation loss** (very steep tapers, facets, tight bends) will look better than they are. The steepest control structure in the validation already differs by 0.0017.
+- All released families are **width tapers of a single waveguide**. Two-waveguide cross-sections, bends and other wafers each need a comparison against a known answer before use.
+- For linear tapers, judge by the slope (change in top width divided by length): up to a slope of 0.1 the stitched result is within 0.002 of 3D FDTD and can be used directly; 0.1–0.2 is suitable for screening, with a solver re-check before sign-off; steeper tapers are out of scope.
+- The nearest unitary matrix forces every interface to conserve power, so radiation into modes outside the stored set is not counted. **Structures whose key figure is radiation loss** (very steep tapers, facets, tight bends) will look better than they are: tapers with a slope of 0.6–0.7 differ by 0.017–0.037.
+- **Long tapers through a polarization-hybridization region**: where the effective-index curves of two modes avoid each other, the amount of mode conversion is very sensitive to the minimum gap between the curves. The mode-solver mesh near the ridge is 10 nm × 10 nm; the position of the ridge sidewall within a mesh cell cycles with the top width, which leaves 0.4–0.5 % uncertainty in that gap. Computing the same taper from four different "one cross-section every 40 nm" subsets changes the conversion by at most: 0.0024 for the 1.00 → 4.00 µm taper of `lt600_ridge_1550` at a length of 160 µm; 0.0033 at 150 µm and 0.0028 at 200 µm for the 0.80 → 3.00 µm taper of `ln400_rib_1310`. Fundamental-mode transmission is not affected. In the subset table of each family's `README.md`, the minimum gap in the "all cross-sections" row is the smallest sampled value, while each subset row gives a three-point interpolated value; the two cannot be compared directly.
+- Mode names follow the polarization fraction of each cross-section. Inside a hybridization region the names are unreliable, and at a few cross-sections a name lands on a different column; do not place the input or output of a device inside such a region. The affected widths are listed in each family's `README.md`.
 - For structures close to a specification threshold, the stitched result and the solver result may fall on opposite sides of the threshold (about 5 % of our sample). **Re-check the final design once in a full solver.**
 - Each family of data is valid only for the layer stack, material model and wavelength recorded with it.
 
@@ -94,23 +124,24 @@ A family is one cross-section shape on one wafer stack. It lives in one folder c
 - `sections.npz`: the parameter of every cross-section on the grid (e.g. top width), the effective indices of its modes, and labels such as polarization fraction;
 - `overlaps.npz`: the overlap matrices between neighbouring cross-sections;
 - `family.json`: the full cross-section definition (layer thicknesses, etch depth, sidewall angle, material models), the wavelength, the solver version, and the settings read back from the solver;
-- `README.md`: a description of the family and its validation results.
+- `README.md`: a description of the family, its known numerical properties and its validation results;
+- `validation.json`: the point-by-point data of the pre-release comparison.
 
-Mode fields are not stored: a single cross-section takes 10–24 MB. Regenerate them with the scripts in this repository when needed. The file format is final only when the first family is released.
+Mode fields are not stored: for the two ridge-waveguide families a single cross-section takes about 200 MB. All settings needed to regenerate them are recorded in `family.json`.
 
-Families published and planned:
+Released families:
 
 | Family | Platform | Wavelength | Grid | Status |
 |---|---|---|---|---|
-| `lt600_ridge_1550` | X-cut thin-film lithium tantalate, 600 nm film, single ridge waveguide | 1550 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections | being generated |
-| `ln400_rib_1310` | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide | 1310 nm | published with the data | being generated |
+| `lt600_ridge_1550` | X-cut thin-film lithium tantalate, 600 nm film, single ridge waveguide | 1550 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 32 modes each | published |
+| `ln400_rib_1310` | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide | 1310 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
 | `ln400_strip200_1310` | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (200 nm thick) | 1310 nm | top width 0.2115–1.20 µm, non-uniform steps, 91 cross-sections; only the symmetry class that contains TE0 | published |
 
 Material dispersion: lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* **36**, 1674, 1965); lithium niobate from the Sellmeier equations of Zelmon et al. (D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319, 1997).
 
 ## How the library is maintained
 
-- Every family is generated by scripts that drive the solver. The scripts, the solver version and the settings read back from the solver are published with the data, so anyone can regenerate it.
+- Every family is generated by scripts that drive the solver. The solver version and the settings read back from the solver are published with the data; the generating scripts will be added once they are cleaned up.
 - Two checks before a release: first, the overlap matrices are recomputed from the exported mode fields with independently written code and compared with the stored values; second, a device with a known answer is recomputed from the family.
 - Data are versioned per family. Released data are never changed silently: a problem leads to a new version, and the changelog states what changed and by how much.
 - Files beyond the repository size limits go into Releases.
