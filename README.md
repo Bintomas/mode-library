@@ -23,14 +23,16 @@
 > [!NOTE]
 > **状态（2026-12-14）**：三族数据 `lt600_ridge_1550`、`ln400_rib_1310`、`ln400_strip200_1310` 和调用包 `modelib` 已发布。
 
+<div align="center">
 <table>
 <tr>
-<td align="center" width="25%"><b>几毫秒</b><br><sub>评估一个结构<br>求解器里重新求模再传播：约 27 分钟</sub></td>
-<td align="center" width="25%"><b>≤ 0.002</b><br><sub>斜率不超过 0.1 的线性渐变，<br>与 3D FDTD 的功率传输之差</sub></td>
-<td align="center" width="25%"><b>3 族 · 1657 个截面</b><br><sub>薄膜铌酸锂 400 nm、<br>薄膜钽酸锂 600 nm</sub></td>
-<td align="center" width="25%"><b>只依赖 NumPy</b><br><sub>设计器件时<br>不调用求解器</sub></td>
+<td align="center"><b>几毫秒</b><br><sub>评估一个结构<br>求解器里重新求模再传播：约&nbsp;27&nbsp;分钟</sub></td>
+<td align="center"><b>≤&nbsp;0.002</b><br><sub>斜率不超过&nbsp;0.1&nbsp;的线性渐变<br>与&nbsp;3D&nbsp;FDTD&nbsp;的功率传输之差</sub></td>
+<td align="center"><b>3&nbsp;族&nbsp;·&nbsp;1657&nbsp;个截面</b><br><sub>薄膜铌酸锂&nbsp;400&nbsp;nm<br>薄膜钽酸锂&nbsp;600&nbsp;nm</sub></td>
+<td align="center"><b>只依赖&nbsp;NumPy</b><br><sub>设计器件时<br>不调用求解器</sub></td>
 </tr>
 </table>
+</div>
 
 ## 这个项目解决什么问题
 
@@ -118,11 +120,11 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 
 已发布的族：
 
-| 族 | 平台 | 波长 | 网格 | 状态 |
+| 族 | 平台 | 波长 | 网格 | 状&NoBreak;态 |
 |---|---|---|---|---|
-| [`lt600_ridge_1550`](families/lt600_ridge_1550/) | X 切薄膜钽酸锂，膜厚 600 nm，单根脊波导 | 1550 nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 32 个模式 | 已发布 |
-| [`ln400_rib_1310`](families/ln400_rib_1310/) | X 切薄膜铌酸锂，膜厚 400 nm，单根脊波导 | 1310 nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 36 个模式 | 已发布 |
-| [`ln400_strip200_1310`](families/ln400_strip200_1310/) | X 切薄膜铌酸锂，膜厚 400 nm，全刻蚀单根细条（条厚 200 nm） | 1310 nm | 顶宽 0.2115–1.20 µm，不等间距，共 91 个截面；只含 TE0 所在的一类对称模式 | 已发布 |
+| [`lt600_ridge_1550`](families/lt600_ridge_1550/) | X 切薄膜钽酸锂，膜厚 600 nm，单根脊波导 | 1550&nbsp;nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 32 个模式 | 已&NoBreak;发&NoBreak;布 |
+| [`ln400_rib_1310`](families/ln400_rib_1310/) | X 切薄膜铌酸锂，膜厚 400 nm，单根脊波导 | 1310&nbsp;nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 36 个模式 | 已&NoBreak;发&NoBreak;布 |
+| [`ln400_strip200_1310`](families/ln400_strip200_1310/) | X 切薄膜铌酸锂，膜厚 400 nm，全刻蚀单根细条（条厚 200 nm） | 1310&nbsp;nm | 顶宽 0.2115–1.20 µm，不等间距，共 91 个截面；只含 TE0 所在的一类对称模式 | 已&NoBreak;发&NoBreak;布 |
 
 <p align="center">
   <img src="docs/img/lt600_ridge_1550_neff.jpg" width="820" alt="lt600_ridge_1550 前 8 列模式的有效折射率实部随顶宽的变化">

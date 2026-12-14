@@ -23,14 +23,16 @@ Solve the modes of each wafer stack and cross-section shape once and store them;
 > [!NOTE]
 > **Status (2026-12-14)**: three families, `lt600_ridge_1550`, `ln400_rib_1310` and `ln400_strip200_1310`, and the `modelib` package are released.
 
+<div align="center">
 <table>
 <tr>
-<td align="center" width="25%"><b>a few ms</b><br><sub>to evaluate one structure<br>re-solving the modes in the solver: about 27 minutes</sub></td>
-<td align="center" width="25%"><b>≤ 0.002</b><br><sub>difference in power transmission from 3D FDTD<br>for linear tapers with a slope up to 0.1</sub></td>
-<td align="center" width="25%"><b>3 families · 1657 cross-sections</b><br><sub>thin-film lithium niobate, 400 nm<br>thin-film lithium tantalate, 600 nm</sub></td>
-<td align="center" width="25%"><b>NumPy only</b><br><sub>no solver call<br>at design time</sub></td>
+<td align="center"><b>a&nbsp;few&nbsp;ms</b><br><sub>to&nbsp;evaluate&nbsp;one&nbsp;structure<br>about&nbsp;27&nbsp;minutes&nbsp;in&nbsp;the&nbsp;solver<br>when&nbsp;the&nbsp;modes&nbsp;are&nbsp;solved&nbsp;again</sub></td>
+<td align="center"><b>≤&nbsp;0.002</b><br><sub>power&nbsp;difference&nbsp;from&nbsp;3D&nbsp;FDTD<br>for&nbsp;linear&nbsp;tapers,&nbsp;slope&nbsp;up&nbsp;to&nbsp;0.1</sub></td>
+<td align="center"><b>1657&nbsp;cross&#8209;sections</b><br><sub>3&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
+<td align="center"><b>NumPy&nbsp;only</b><br><sub>no&nbsp;solver&nbsp;call<br>at&nbsp;design&nbsp;time</sub></td>
 </tr>
 </table>
+</div>
 
 ## What problem this solves
 
@@ -120,9 +122,9 @@ Released families:
 
 | Family | Platform | Wavelength | Grid | Status |
 |---|---|---|---|---|
-| [`lt600_ridge_1550`](families/lt600_ridge_1550/) | X-cut thin-film lithium tantalate, 600 nm film, single ridge waveguide | 1550 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 32 modes each | published |
-| [`ln400_rib_1310`](families/ln400_rib_1310/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide | 1310 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
-| [`ln400_strip200_1310`](families/ln400_strip200_1310/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (200 nm thick) | 1310 nm | top width 0.2115–1.20 µm, non-uniform steps, 91 cross-sections; only the symmetry class that contains TE0 | published |
+| [`lt600_ridge_1550`](families/lt600_ridge_1550/) | X-cut thin-film lithium tantalate, 600 nm film, single ridge waveguide | 1550&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 32 modes each | published |
+| [`ln400_rib_1310`](families/ln400_rib_1310/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide | 1310&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
+| [`ln400_strip200_1310`](families/ln400_strip200_1310/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (200 nm thick) | 1310&nbsp;nm | top width 0.2115–1.20 µm, non-uniform steps, 91 cross-sections; only the symmetry class that contains TE0 | published |
 
 <p align="center">
   <img src="docs/img/lt600_ridge_1550_neff.jpg" width="820" alt="Real part of the effective index of the first 8 mode columns of lt600_ridge_1550 versus top width">
