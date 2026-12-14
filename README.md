@@ -1,10 +1,45 @@
-# mode-library：波导模式库与求解器外的 EME 拼接
+<div align="center">
 
-[English](README.en.md)
+# mode-library
 
+**波导模式库 · 求解器外的 EME 拼接**
+
+每套晶圆、每种截面的模式只求一次，存成库；之后改器件的长度和形状，只是一次矩阵连乘。
+
+<p>
+  <a href="LICENSE"><img src="docs/img/badge-code.svg" alt="code: MIT"></a>
+  <a href="LICENSE-DATA"><img src="docs/img/badge-data.svg" alt="data and docs: CC BY 4.0"></a>
+  <a href="families"><img src="docs/img/badge-families.svg" alt="families"></a>
+  <a href="families"><img src="docs/img/badge-sections.svg" alt="cross-sections"></a>
+  <a href="modelib/__init__.py"><img src="docs/img/badge-deps.svg" alt="dependencies: NumPy only"></a>
+</p>
+
+**简体中文** · [English](README.en.md)
+
+[解决什么问题](#这个项目解决什么问题) · [怎么用](#怎么用) · [数据](#数据) · [方法](#方法) · [验证](#验证到了什么程度) · [适用范围](#适用范围和已知限制) · [补充数据](#怎么补充和纠正数据) · [许可](#版权与许可)
+
+</div>
+
+> [!NOTE]
 > **状态（2026-12-14）**：三族数据 `lt600_ridge_1550`、`ln400_rib_1310`、`ln400_strip200_1310` 和调用包 `modelib` 已发布。
 
+<table>
+<tr>
+<td align="center" width="25%"><b>几毫秒</b><br><sub>评估一个结构<br>求解器里重新求模再传播：约 27 分钟</sub></td>
+<td align="center" width="25%"><b>≤ 0.002</b><br><sub>斜率不超过 0.1 的线性渐变，<br>与 3D FDTD 的功率传输之差</sub></td>
+<td align="center" width="25%"><b>3 族 · 1657 个截面</b><br><sub>薄膜铌酸锂 400 nm、<br>薄膜钽酸锂 600 nm</sub></td>
+<td align="center" width="25%"><b>只依赖 NumPy</b><br><sub>设计器件时<br>不调用求解器</sub></td>
+</tr>
+</table>
+
 ## 这个项目解决什么问题
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/problem.zh.dark.svg">
+    <img src="docs/img/problem.zh.svg" alt="通常的做法每个器件都重新求模；本项目把求模提前做一次存成库，之后每个器件只做矩阵连乘">
+  </picture>
+</p>
 
 用本征模展开法（EME）算一个沿传播方向缓慢变化的器件，分三步：
 
@@ -22,7 +57,89 @@
 
 改长度、改各段长度的分配、换一条路径，都只是重新连乘一次，用时在毫秒量级，可以直接放进扫描和优化循环。
 
+## 怎么用
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/usage.zh.dark.svg">
+    <img src="docs/img/usage.zh.svg" alt="四步：选一族数据，把器件写成路径，连乘得到传输矩阵，按模式名读出功率">
+  </picture>
+</p>
+
+克隆仓库，在仓库根目录下运行，不需要安装。第三行是自检，约一秒跑完：
+
+```bash
+git clone https://github.com/Bintomas/mode-library.git
+cd mode-library
+python -m unittest tests.test_modelib tests.test_family_lt600 tests.test_family_ln400
+```
+
+下面的例子算一根 40 µm 长、顶宽从 1.00 µm 线性变到 4.00 µm 的渐变，读出 TM0 进、TE1 出的功率比例（结果是 0.0976）：
+
+```python
+from modelib import load_family
+
+family = load_family("families/lt600_ridge_1550")
+path = [(0.0, 1.00), (40.0, 4.00)]       # (沿程位置, 顶宽)，单位 µm；相邻两点之间线性渐变
+matrix = family.transmission(path)        # 传输矩阵，一次连乘
+print(family.bound_modes(4.00))           # 该顶宽处的束缚模：名字 → 列号
+power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
+```
+
+第一次调用 `transmission` 时，会先把这一族全部交界面的重叠矩阵换成最近酉矩阵，只做这一次（0.2 s 左右）；之后每次调用只做连乘（上面这根 300 级台阶的渐变约 9 ms，125 级台阶约 4 ms；每个截面 32 个模式，我们的台式机上实测）。
+
+调用包只依赖 NumPy。仓库的目录：
+
+| 目录 | 内容 |
+|---|---|
+| `modelib/` | 调用包：载入一族数据、按路径连乘、按名字取模式 |
+| `families/` | 数据，每族一个文件夹 |
+| `tests/` | 自检：`python -m unittest tests.test_modelib tests.test_family_lt600 tests.test_family_ln400` |
+| `docs/img/` | 首页用的图：说明图是画的示意图，结果图由 Lumerical MODE 导出 |
+
+## 数据
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/data.zh.dark.svg">
+    <img src="docs/img/data.zh.svg" alt="一族数据的五个文件，以及库里存的两样东西：每个截面的模式和相邻截面之间的重叠矩阵">
+  </picture>
+</p>
+
+每一族是一套晶圆上的一种截面形状，占一个文件夹，里面有：
+
+- `sections.npz`：网格上每个截面的参数（如顶宽）、各模式的有效折射率、偏振成分等标签；
+- `overlaps.npz`：相邻截面之间的重叠矩阵；
+- `family.json`：完整的截面定义（各层厚度、刻蚀深度、侧壁角、材料模型）、波长、求解器版本，以及从求解器读回的实际设置；
+- `README.md`：这一族的说明、已知的数值特性和验证结果；
+- `validation.json`：发布前对照的逐点数据。
+
+模式场不入库：脊波导两族一个截面约 200 MB。重新生成所需的全部设置记录在 `family.json`。
+
+已发布的族：
+
+| 族 | 平台 | 波长 | 网格 | 状态 |
+|---|---|---|---|---|
+| [`lt600_ridge_1550`](families/lt600_ridge_1550/) | X 切薄膜钽酸锂，膜厚 600 nm，单根脊波导 | 1550 nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 32 个模式 | 已发布 |
+| [`ln400_rib_1310`](families/ln400_rib_1310/) | X 切薄膜铌酸锂，膜厚 400 nm，单根脊波导 | 1310 nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 36 个模式 | 已发布 |
+| [`ln400_strip200_1310`](families/ln400_strip200_1310/) | X 切薄膜铌酸锂，膜厚 400 nm，全刻蚀单根细条（条厚 200 nm） | 1310 nm | 顶宽 0.2115–1.20 µm，不等间距，共 91 个截面；只含 TE0 所在的一类对称模式 | 已发布 |
+
+<p align="center">
+  <img src="docs/img/lt600_ridge_1550_neff.jpg" width="820" alt="lt600_ridge_1550 前 8 列模式的有效折射率实部随顶宽的变化">
+</p>
+
+<p align="center"><sub><code>lt600_ridge_1550</code> 里前 8 列模式的有效折射率（实部）随顶宽的变化；每条曲线是库里的一列。Lumerical MODE 直接导出。</sub></p>
+
+材料色散：钽酸锂用 Bond 的数据（W. L. Bond, *J. Appl. Phys.* **36**, 1674, 1965），铌酸锂用 Zelmon 等人的 Sellmeier 公式（D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319, 1997）。
+
 ## 方法
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/method.zh.dark.svg">
+    <img src="docs/img/method.zh.svg" alt="器件切成若干段：段内每个模式乘传播相位，交界面乘由重叠矩阵得到的最近酉矩阵，全部连乘得到传输矩阵">
+  </picture>
+</p>
 
 设器件经过 $`N`$ 个截面，每个截面保留 $`M`$ 个模式。输入端各模式的复振幅 $`\mathbf{a}_{\text{in}}`$ 到输出端 $`\mathbf{a}_{\text{out}}`$ 的传输矩阵是
 
@@ -56,26 +173,6 @@ N = \tfrac12\,\mathrm{Re}\!\int\left(\mathbf{E}\times\mathbf{H}^{*}\right)\cdot\
 
 只算前向传播，不含反射。
 
-## 怎么用
-
-```python
-from modelib import load_family
-
-family = load_family("families/lt600_ridge_1550")
-path = [(0.0, 1.00), (40.0, 4.00)]       # (沿程位置, 顶宽)，单位 µm；相邻两点之间线性渐变
-matrix = family.transmission(path)        # 传输矩阵，一次连乘
-print(family.bound_modes(4.00))           # 该顶宽处的束缚模：名字 → 列号
-power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
-```
-
-调用包只依赖 NumPy。仓库的目录：
-
-| 目录 | 内容 |
-|---|---|
-| `modelib/` | 调用包：载入一族数据、按路径连乘、按名字取模式 |
-| `families/` | 数据，每族一个文件夹 |
-| `tests/` | 自检：`python -m unittest tests.test_modelib tests.test_family_lt600 tests.test_family_ln400` |
-
 ## 验证到了什么程度
 
 对照对象是一个薄膜钽酸锂偏振旋转器的渐变段：125 级宽度台阶，每个截面 20 个模式，波长 1550 nm。参考值由 Ansys Lumerical MODE 的 EME 求解器给出。下表里的"差"都是功率传输比例（0 到 1 之间的数）的绝对差。
@@ -102,12 +199,28 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 | `lt600_ridge_1550` | 3D FDTD（芯层覆盖网格 40/20/20 nm） | 三根线性渐变（0.50 → 4.00、1.00 → 4.00、0.18 → 1.00 µm），各 4 个长度，斜率 0.008–0.7 | 斜率 ≤ 0.09：差 ≤ 0.0019；0.15–0.175：≤ 0.0066；0.30–0.35：最大 0.020；0.60–0.70：最大 0.037 |
 | `ln400_rib_1310` | Lumerical EME，渐变段分 100 格 | 0.80 → 3.00 µm 线性渐变，19 个长度，斜率 0.011–0.11 | TE0 → TE0：差 ≤ 0.00005；TM0 → TM0：≤ 0.0017；TM0 → TE1：≤ 0.0017 |
 
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/img/ln400_rib_1310_taper_vs_eme.jpg" alt="ln400_rib_1310 的 0.80 到 3.00 µm 线性渐变：库外拼接（线）与 Lumerical EME（点）"><br><sub><code>ln400_rib_1310</code>：0.80 → 3.00 µm 线性渐变。线是库外拼接，点是 Lumerical EME（渐变段分 100 格）。</sub></td>
+<td width="50%" valign="top"><img src="docs/img/lt600_ridge_1550_taper_vs_fdtd.jpg" alt="lt600_ridge_1550 的 1.00 到 4.00 µm 线性渐变 TM0 到 TM0：库外拼接（线）与 3D FDTD（点）"><br><sub><code>lt600_ridge_1550</code>：1.00 → 4.00 µm 线性渐变，TM0 进、TM0 出。线是库外拼接，点是 3D FDTD。四个点的斜率从左到右是 0.6、0.3、0.15、0.075：斜率越大差得越多。</sub></td>
+</tr>
+</table>
+
+<sub>两张图都由 Lumerical MODE 直接导出。</sub>
+
 建库时的两个结论：
 
 - **宽度步长**：相邻截面的顶宽差 10 nm 时，上面 9 个对照结构的最大差是 0.0013；20–30 nm 时到 0.0025–0.0027；50 nm 时到 0.0046。所以数据按 10 nm 一个截面铺。
 - **并行求模**：这种尺寸的截面，一个 FDE 任务开多线程不会变快；在一台 16 核 32 线程的台式机上同时开 32 个单线程任务，每小时能算约 1500 个截面，是单任务的 10 倍。
 
 ## 适用范围和已知限制
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/scope.zh.dark.svg">
+    <img src="docs/img/scope.zh.svg" alt="线性渐变按斜率分三档：0.1 以内直接用，0.1 到 0.2 只用来筛选，更陡的不适用；另有四条提醒">
+  </picture>
+</p>
 
 - 现有各族都是**单根波导的顶宽渐变**。双波导截面、弯曲、别的晶圆，用之前各需要一个有已知答案的对照。
 - 线性渐变按斜率（顶宽变化量除以长度）看：斜率不超过 0.1 时，库外结果与 3D FDTD 的差在 0.002 以内，可以直接用；0.1–0.2 适合筛选，定稿前回求解器复核；更陡的不适用。
@@ -117,28 +230,6 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 - 贴着指标门槛的结构，库外的结果和求解器的结果可能落在门槛两侧（我们的样本里约 5 %）。**最后定下来的结构要回到完整的求解器里复核一次。**
 - 每一族数据只对它记录的那一套层结构、材料模型和波长有效。
 
-## 数据
-
-每一族是一套晶圆上的一种截面形状，占一个文件夹，里面有：
-
-- `sections.npz`：网格上每个截面的参数（如顶宽）、各模式的有效折射率、偏振成分等标签；
-- `overlaps.npz`：相邻截面之间的重叠矩阵；
-- `family.json`：完整的截面定义（各层厚度、刻蚀深度、侧壁角、材料模型）、波长、求解器版本，以及从求解器读回的实际设置；
-- `README.md`：这一族的说明、已知的数值特性和验证结果；
-- `validation.json`：发布前对照的逐点数据。
-
-模式场不入库：脊波导两族一个截面约 200 MB。重新生成所需的全部设置记录在 `family.json`。
-
-已发布的族：
-
-| 族 | 平台 | 波长 | 网格 | 状态 |
-|---|---|---|---|---|
-| `lt600_ridge_1550` | X 切薄膜钽酸锂，膜厚 600 nm，单根脊波导 | 1550 nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 32 个模式 | 已发布 |
-| `ln400_rib_1310` | X 切薄膜铌酸锂，膜厚 400 nm，单根脊波导 | 1310 nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 36 个模式 | 已发布 |
-| `ln400_strip200_1310` | X 切薄膜铌酸锂，膜厚 400 nm，全刻蚀单根细条（条厚 200 nm） | 1310 nm | 顶宽 0.2115–1.20 µm，不等间距，共 91 个截面；只含 TE0 所在的一类对称模式 | 已发布 |
-
-材料色散：钽酸锂用 Bond 的数据（W. L. Bond, *J. Appl. Phys.* **36**, 1674, 1965），铌酸锂用 Zelmon 等人的 Sellmeier 公式（D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319, 1997）。
-
 ## 怎么维护
 
 - 每一族数据都由脚本驱动求解器生成。求解器版本和读回的实际设置随数据一起发布；生成脚本整理后加入。
@@ -147,6 +238,13 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 - 超过仓库大小限制的文件放在 Releases 里。
 
 ## 怎么补充和纠正数据
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/contribute.zh.dark.svg">
+    <img src="docs/img/contribute.zh.svg" alt="补充一族数据的流程：开 Issue，提交数据，两道检查，发布">
+  </picture>
+</p>
 
 欢迎三类贡献，都从 Issue 开始：
 

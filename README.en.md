@@ -1,10 +1,45 @@
-# mode-library: a waveguide mode library with EME stitching outside the solver
+<div align="center">
 
-[中文](README.md)
+# mode-library
 
+**A waveguide mode library · EME stitching outside the solver**
+
+Solve the modes of each wafer stack and cross-section shape once and store them; after that, changing a device's length or shape is a single matrix product.
+
+<p>
+  <a href="LICENSE"><img src="docs/img/badge-code.svg" alt="code: MIT"></a>
+  <a href="LICENSE-DATA"><img src="docs/img/badge-data.svg" alt="data and docs: CC BY 4.0"></a>
+  <a href="families"><img src="docs/img/badge-families.svg" alt="families"></a>
+  <a href="families"><img src="docs/img/badge-sections.svg" alt="cross-sections"></a>
+  <a href="modelib/__init__.py"><img src="docs/img/badge-deps.svg" alt="dependencies: NumPy only"></a>
+</p>
+
+[简体中文](README.md) · **English**
+
+[Problem](#what-problem-this-solves) · [Usage](#how-to-use-it) · [Data](#data) · [Method](#method) · [Validation](#how-far-it-has-been-validated) · [Scope](#scope-and-known-limitations) · [Contributing](#contributing-data-and-corrections) · [License](#copyright-and-license)
+
+</div>
+
+> [!NOTE]
 > **Status (2026-12-14)**: three families, `lt600_ridge_1550`, `ln400_rib_1310` and `ln400_strip200_1310`, and the `modelib` package are released.
 
+<table>
+<tr>
+<td align="center" width="25%"><b>a few ms</b><br><sub>to evaluate one structure<br>re-solving the modes in the solver: about 27 minutes</sub></td>
+<td align="center" width="25%"><b>≤ 0.002</b><br><sub>difference in power transmission from 3D FDTD<br>for linear tapers with a slope up to 0.1</sub></td>
+<td align="center" width="25%"><b>3 families · 1657 cross-sections</b><br><sub>thin-film lithium niobate, 400 nm<br>thin-film lithium tantalate, 600 nm</sub></td>
+<td align="center" width="25%"><b>NumPy only</b><br><sub>no solver call<br>at design time</sub></td>
+</tr>
+</table>
+
 ## What problem this solves
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/problem.en.dark.svg">
+    <img src="docs/img/problem.en.svg" alt="The usual way solves the modes again for every device; this project solves them once, stores them, and each device is then a matrix product">
+  </picture>
+</p>
 
 Simulating a slowly varying device with the eigenmode expansion (EME) method takes three steps:
 
@@ -22,7 +57,89 @@ This project does step 1 once, ahead of time, and stores the result:
 
 Changing the length, redistributing the lengths of the sections, or choosing another path only repeats the matrix product, which takes milliseconds, so it fits directly inside sweeps and optimisation loops.
 
+## How to use it
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/usage.en.dark.svg">
+    <img src="docs/img/usage.en.svg" alt="Four steps: pick a family, describe the device as a path, multiply to get the transfer matrix, read the power by mode name">
+  </picture>
+</p>
+
+Clone the repository and run from its root; there is nothing to install. The third line is the self-check and takes about a second:
+
+```bash
+git clone https://github.com/Bintomas/mode-library.git
+cd mode-library
+python -m unittest tests.test_modelib tests.test_family_lt600 tests.test_family_ln400
+```
+
+The example below computes a 40 µm long taper whose top width goes linearly from 1.00 µm to 4.00 µm, and reads the power fraction from TM0 in to TE1 out (the result is 0.0976):
+
+```python
+from modelib import load_family
+
+family = load_family("families/lt600_ridge_1550")
+path = [(0.0, 1.00), (40.0, 4.00)]       # (position along the device, top width) in µm; linear taper between points
+matrix = family.transmission(path)        # transfer matrix, one matrix product
+print(family.bound_modes(4.00))           # bound modes at this width: name -> column
+power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
+```
+
+The first call to `transmission` replaces the overlap matrices of all interfaces of the family by their nearest unitary matrices, once (about 0.2 s); every later call is only the matrix product (about 9 ms for the 300-step taper above and about 4 ms for 125 steps; 32 modes per cross-section, measured on our desktop).
+
+The package depends only on NumPy. Repository layout:
+
+| Directory | Contents |
+|---|---|
+| `modelib/` | the package: load a family, multiply along a path, look up modes by name |
+| `families/` | data, one folder per family |
+| `tests/` | self-checks: `python -m unittest tests.test_modelib tests.test_family_lt600 tests.test_family_ln400` |
+| `docs/img/` | figures for this page: the explanatory figures are drawn schematics, the result figures are exported by Lumerical MODE |
+
+## Data
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/data.en.dark.svg">
+    <img src="docs/img/data.en.svg" alt="The five files of a family, and the two things stored: the modes of every cross-section and the overlap matrices between neighbours">
+  </picture>
+</p>
+
+A family is one cross-section shape on one wafer stack. It lives in one folder containing:
+
+- `sections.npz`: the parameter of every cross-section on the grid (e.g. top width), the effective indices of its modes, and labels such as polarization fraction;
+- `overlaps.npz`: the overlap matrices between neighbouring cross-sections;
+- `family.json`: the full cross-section definition (layer thicknesses, etch depth, sidewall angle, material models), the wavelength, the solver version, and the settings read back from the solver;
+- `README.md`: a description of the family, its known numerical properties and its validation results;
+- `validation.json`: the point-by-point data of the pre-release comparison.
+
+Mode fields are not stored: for the two ridge-waveguide families a single cross-section takes about 200 MB. All settings needed to regenerate them are recorded in `family.json`.
+
+Released families:
+
+| Family | Platform | Wavelength | Grid | Status |
+|---|---|---|---|---|
+| [`lt600_ridge_1550`](families/lt600_ridge_1550/) | X-cut thin-film lithium tantalate, 600 nm film, single ridge waveguide | 1550 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 32 modes each | published |
+| [`ln400_rib_1310`](families/ln400_rib_1310/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide | 1310 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
+| [`ln400_strip200_1310`](families/ln400_strip200_1310/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (200 nm thick) | 1310 nm | top width 0.2115–1.20 µm, non-uniform steps, 91 cross-sections; only the symmetry class that contains TE0 | published |
+
+<p align="center">
+  <img src="docs/img/lt600_ridge_1550_neff.jpg" width="820" alt="Real part of the effective index of the first 8 mode columns of lt600_ridge_1550 versus top width">
+</p>
+
+<p align="center"><sub>Real part of the effective index of the first 8 mode columns of <code>lt600_ridge_1550</code> versus top width; each curve is one column of the library. Exported directly by Lumerical MODE.</sub></p>
+
+Material dispersion: lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* **36**, 1674, 1965); lithium niobate from the Sellmeier equations of Zelmon et al. (D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319, 1997).
+
 ## Method
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/method.en.dark.svg">
+    <img src="docs/img/method.en.svg" alt="The device is cut into sections: a propagation phase per mode inside each section, the nearest unitary matrix of the overlap at each interface, all multiplied into the transfer matrix">
+  </picture>
+</p>
 
 Let the device pass through $`N`$ cross-sections with $`M`$ modes kept in each. The transfer matrix from the input modal amplitudes $`\mathbf{a}_{\text{in}}`$ to the output amplitudes $`\mathbf{a}_{\text{out}}`$ is
 
@@ -56,26 +173,6 @@ that is, take the singular value decomposition of $`\mathbf{O}_k`$, drop the sin
 
 Only forward propagation is computed; reflections are not included.
 
-## How to use it
-
-```python
-from modelib import load_family
-
-family = load_family("families/lt600_ridge_1550")
-path = [(0.0, 1.00), (40.0, 4.00)]       # (position along the device, top width) in µm; linear taper between points
-matrix = family.transmission(path)        # transfer matrix, one matrix product
-print(family.bound_modes(4.00))           # bound modes at this width: name -> column
-power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
-```
-
-The package depends only on NumPy. Repository layout:
-
-| Directory | Contents |
-|---|---|
-| `modelib/` | the package: load a family, multiply along a path, look up modes by name |
-| `families/` | data, one folder per family |
-| `tests/` | self-checks: `python -m unittest tests.test_modelib tests.test_family_lt600 tests.test_family_ln400` |
-
 ## How far it has been validated
 
 The test case is the taper section of a thin-film lithium tantalate polarization rotator: 125 width steps, 20 modes per cross-section, 1550 nm. Reference values come from the EME solver of Ansys Lumerical MODE. Every "difference" below is an absolute difference of a power transmission (a number between 0 and 1).
@@ -102,12 +199,28 @@ The two ridge-waveguide families were each compared again before release. "Slope
 | `lt600_ridge_1550` | 3D FDTD (core override mesh 40/20/20 nm) | three linear tapers (0.50 → 4.00, 1.00 → 4.00, 0.18 → 1.00 µm), 4 lengths each, slopes 0.008–0.7 | slope ≤ 0.09: difference ≤ 0.0019; 0.15–0.175: ≤ 0.0066; 0.30–0.35: up to 0.020; 0.60–0.70: up to 0.037 |
 | `ln400_rib_1310` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.00005; TM0 → TM0: ≤ 0.0017; TM0 → TE1: ≤ 0.0017 |
 
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/img/ln400_rib_1310_taper_vs_eme.jpg" alt="ln400_rib_1310, linear taper 0.80 to 3.00 µm: stitching (lines) and Lumerical EME (points)"><br><sub><code>ln400_rib_1310</code>: linear taper 0.80 → 3.00 µm. Lines: stitching outside the solver; points: Lumerical EME (taper divided into 100 cells).</sub></td>
+<td width="50%" valign="top"><img src="docs/img/lt600_ridge_1550_taper_vs_fdtd.jpg" alt="lt600_ridge_1550, linear taper 1.00 to 4.00 µm, TM0 to TM0: stitching (line) and 3D FDTD (points)"><br><sub><code>lt600_ridge_1550</code>: linear taper 1.00 → 4.00 µm, TM0 in, TM0 out. Line: stitching outside the solver; points: 3D FDTD. From left to right the four points have slopes of 0.6, 0.3, 0.15 and 0.075: the steeper the taper, the larger the difference.</sub></td>
+</tr>
+</table>
+
+<sub>Both figures are exported directly by Lumerical MODE.</sub>
+
 Two findings from building the library:
 
 - **Width step**: with 10 nm between neighbouring cross-sections, the largest difference over the 9 control structures above is 0.0013; with 20–30 nm it reaches 0.0025–0.0027; with 50 nm, 0.0046. The data therefore use one cross-section every 10 nm.
 - **Parallel mode solving**: for cross-sections of this size, giving one FDE job more threads does not make it faster. Running 32 single-threaded jobs at once on a 16-core, 32-thread desktop solves about 1500 cross-sections per hour, 10 times the single-job rate.
 
 ## Scope and known limitations
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/scope.en.dark.svg">
+    <img src="docs/img/scope.en.svg" alt="Linear tapers by slope: up to 0.1 use directly, 0.1 to 0.2 for screening only, steeper is out of scope; plus four reminders">
+  </picture>
+</p>
 
 - All released families are **width tapers of a single waveguide**. Two-waveguide cross-sections, bends and other wafers each need a comparison against a known answer before use.
 - For linear tapers, judge by the slope (change in top width divided by length): up to a slope of 0.1 the stitched result is within 0.002 of 3D FDTD and can be used directly; 0.1–0.2 is suitable for screening, with a solver re-check before sign-off; steeper tapers are out of scope.
@@ -117,28 +230,6 @@ Two findings from building the library:
 - For structures close to a specification threshold, the stitched result and the solver result may fall on opposite sides of the threshold (about 5 % of our sample). **Re-check the final design once in a full solver.**
 - Each family of data is valid only for the layer stack, material model and wavelength recorded with it.
 
-## Data
-
-A family is one cross-section shape on one wafer stack. It lives in one folder containing:
-
-- `sections.npz`: the parameter of every cross-section on the grid (e.g. top width), the effective indices of its modes, and labels such as polarization fraction;
-- `overlaps.npz`: the overlap matrices between neighbouring cross-sections;
-- `family.json`: the full cross-section definition (layer thicknesses, etch depth, sidewall angle, material models), the wavelength, the solver version, and the settings read back from the solver;
-- `README.md`: a description of the family, its known numerical properties and its validation results;
-- `validation.json`: the point-by-point data of the pre-release comparison.
-
-Mode fields are not stored: for the two ridge-waveguide families a single cross-section takes about 200 MB. All settings needed to regenerate them are recorded in `family.json`.
-
-Released families:
-
-| Family | Platform | Wavelength | Grid | Status |
-|---|---|---|---|---|
-| `lt600_ridge_1550` | X-cut thin-film lithium tantalate, 600 nm film, single ridge waveguide | 1550 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 32 modes each | published |
-| `ln400_rib_1310` | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide | 1310 nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
-| `ln400_strip200_1310` | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (200 nm thick) | 1310 nm | top width 0.2115–1.20 µm, non-uniform steps, 91 cross-sections; only the symmetry class that contains TE0 | published |
-
-Material dispersion: lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* **36**, 1674, 1965); lithium niobate from the Sellmeier equations of Zelmon et al. (D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319, 1997).
-
 ## How the library is maintained
 
 - Every family is generated by scripts that drive the solver. The solver version and the settings read back from the solver are published with the data; the generating scripts will be added once they are cleaned up.
@@ -147,6 +238,13 @@ Material dispersion: lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* *
 - Files beyond the repository size limits go into Releases.
 
 ## Contributing data and corrections
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/contribute.en.dark.svg">
+    <img src="docs/img/contribute.en.svg" alt="How a new family gets in: open an issue, submit the data, two checks, release">
+  </picture>
+</p>
 
 Three kinds of contribution are welcome. All of them start with an Issue:
 
