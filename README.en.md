@@ -16,7 +16,7 @@ Solve the modes of each wafer stack and cross-section shape once and store them;
 
 [简体中文](README.md) · **English**
 
-[Problem](#what-problem-this-solves) · [Usage](#how-to-use-it) · [Data](#data) · [Method](#method) · [Validation](#how-far-it-has-been-validated) · [Scope](#scope-and-known-limitations) · [Contributing](#contributing-data-and-corrections) · [License](#copyright-and-license)
+[Time saved](#how-much-time-it-saves) · [Problem](#what-problem-this-solves) · [Usage](#how-to-use-it) · [Data](#data) · [Method](#method) · [Validation](#how-far-it-has-been-validated) · [Scope](#scope-and-known-limitations) · [Contributing](#contributing-data-and-corrections) · [License](#copyright-and-license)
 
 </div>
 
@@ -26,13 +26,36 @@ Solve the modes of each wafer stack and cross-section shape once and store them;
 <div align="center">
 <table>
 <tr>
-<td align="center"><b>a&nbsp;few&nbsp;ms</b><br><sub>to&nbsp;evaluate&nbsp;one&nbsp;structure<br>about&nbsp;27&nbsp;minutes&nbsp;in&nbsp;the&nbsp;solver<br>when&nbsp;the&nbsp;modes&nbsp;are&nbsp;solved&nbsp;again</sub></td>
+<td align="center"><b>~40&nbsp;000×&nbsp;faster</b><br><sub>one&nbsp;taper,&nbsp;19&nbsp;lengths:<br>4&nbsp;h&nbsp;45&nbsp;min&nbsp;in&nbsp;EME,<br>0.43&nbsp;s&nbsp;here</sub></td>
 <td align="center"><b>≤&nbsp;0.002</b><br><sub>power&nbsp;difference&nbsp;from&nbsp;3D&nbsp;FDTD<br>for&nbsp;linear&nbsp;tapers,&nbsp;slope&nbsp;up&nbsp;to&nbsp;0.1</sub></td>
 <td align="center"><b>1657&nbsp;cross&#8209;sections</b><br><sub>3&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
 <td align="center"><b>NumPy&nbsp;only</b><br><sub>no&nbsp;solver&nbsp;call<br>at&nbsp;design&nbsp;time</sub></td>
 </tr>
 </table>
 </div>
+
+## How much time it saves
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/time.en.dark.svg">
+    <img src="docs/img/time.en.svg" alt="The same task timed both ways: 4 h 45 min in Lumerical EME, 0.43 s with this project, about 40 000 times faster; building the family took 4 h 43 min, once">
+  </picture>
+</p>
+
+The same task was timed both ways. It is the comparison made before the `ln400_rib_1310` family was released: a linear taper from 0.80 to 3.00 µm top width, 19 lengths (20–200 µm), TE0 and TM0 inputs.
+
+| Approach | Time | Conditions |
+|---|---|---|
+| Lumerical EME | 4&nbsp;h&nbsp;45&nbsp;min | taper in 100 cells, 20 modes per cell, same mode-solver mesh as the library, one process |
+| This project | 0.43&nbsp;s | one Python process, counted from interpreter start-up and loading the data; the numbers are the library values in the family's `validation.json` |
+| This project, 1000 lengths of the same taper | 10&nbsp;s | as above, about 10 ms per length |
+
+The two differ by a factor of about 40 000. How far the results agree is in [Validation](#how-far-it-has-been-validated).
+
+The price is building the library: the 783 cross-sections of this family were solved by up to 32 parallel processes in 4 h 43 min in total, once. Building a family therefore costs about as much as this one taper in the solver; after that, no device and no sweep on this wafer stack and cross-section shape needs the modes solved again.
+
+EME and the family build were timed on one desktop, the library on another. EME ran as one process because a single mode-solving task of this size does not get faster with more threads.
 
 ## What problem this solves
 

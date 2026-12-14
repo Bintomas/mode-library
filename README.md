@@ -16,7 +16,7 @@
 
 **简体中文** · [English](README.en.md)
 
-[解决什么问题](#这个项目解决什么问题) · [怎么用](#怎么用) · [数据](#数据) · [方法](#方法) · [验证](#验证到了什么程度) · [适用范围](#适用范围和已知限制) · [补充数据](#怎么补充和纠正数据) · [许可](#版权与许可)
+[省多少时间](#能省多少时间) · [解决什么问题](#这个项目解决什么问题) · [怎么用](#怎么用) · [数据](#数据) · [方法](#方法) · [验证](#验证到了什么程度) · [适用范围](#适用范围和已知限制) · [补充数据](#怎么补充和纠正数据) · [许可](#版权与许可)
 
 </div>
 
@@ -26,13 +26,36 @@
 <div align="center">
 <table>
 <tr>
-<td align="center"><b>几毫秒</b><br><sub>评估一个结构<br>求解器里重新求模再传播：约&nbsp;27&nbsp;分钟</sub></td>
+<td align="center"><b>约&nbsp;4&nbsp;万倍</b><br><sub>同一根渐变扫&nbsp;19&nbsp;个长度<br>EME&nbsp;4&nbsp;小时&nbsp;45&nbsp;分，本项目&nbsp;0.43&nbsp;s</sub></td>
 <td align="center"><b>≤&nbsp;0.002</b><br><sub>斜率不超过&nbsp;0.1&nbsp;的线性渐变<br>与&nbsp;3D&nbsp;FDTD&nbsp;的功率传输之差</sub></td>
 <td align="center"><b>3&nbsp;族&nbsp;·&nbsp;1657&nbsp;个截面</b><br><sub>薄膜铌酸锂&nbsp;400&nbsp;nm<br>薄膜钽酸锂&nbsp;600&nbsp;nm</sub></td>
 <td align="center"><b>只依赖&nbsp;NumPy</b><br><sub>设计器件时<br>不调用求解器</sub></td>
 </tr>
 </table>
 </div>
+
+## 能省多少时间
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/time.zh.dark.svg">
+    <img src="docs/img/time.zh.svg" alt="同一个任务的用时：Lumerical EME 4 小时 45 分，本项目 0.43 秒，快约 4 万倍；建这一族的库 4 小时 43 分，只做一次">
+  </picture>
+</p>
+
+同一个任务，两种做法都实测过。任务取的是 `ln400_rib_1310` 这一族发布前做的那次对照：顶宽 0.80 → 3.00 µm 的线性渐变，扫 19 个长度（20–200 µm），TE0、TM0 两个输入。
+
+| 做法 | 用时 | 条件 |
+|---|---|---|
+| Lumerical EME | 4&nbsp;小时&nbsp;45&nbsp;分 | 渐变段分 100 格，每格 20 个模式，求模网格与库相同，单进程 |
+| 本项目 | 0.43&nbsp;s | Python 单进程，从启动解释器、载入数据算起；算出的数就是该族 `validation.json` 里的库外值 |
+| 本项目，同一根渐变扫 1000 个长度 | 10&nbsp;s | 同上，每个长度约 10 ms |
+
+两种做法相差约 4 万倍。两边结果的差见[验证](#验证到了什么程度)一节。
+
+代价是建库：这一族 783 个截面，最多 32 个进程并行求模，合计 4 小时 43 分，只做一次。也就是说，建一族库的时间和在求解器里算这一根渐变差不多；之后这套晶圆、这种截面上的每一个器件、每一轮扫描，都不用再求模。
+
+EME 和建库在同一台台式机上测，库的用时在另一台台式机上测。EME 用单进程，是因为这种尺寸的截面一个求模任务开多线程不会变快。
 
 ## 这个项目解决什么问题
 
