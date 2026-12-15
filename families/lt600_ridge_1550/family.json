@@ -18,6 +18,16 @@
     "path": "LT_Bond_1965_simulation_k0_1500_1600nm.csv",
     "sha256": "747a04b5649c09e596e16be05aae30ce68934bb8dba60dbdc3aa84a26aed7281"
   },
+  "oxide_index": [
+    1.444023621703261,
+    0.0
+  ],
+  "oxide_source": "Malitson 1965 Sellmeier at 1550 nm (constant index)",
+  "silicon_index": [
+    3.4763795526495227,
+    0.0
+  ],
+  "silicon_note": "Si (Silicon) - Palik; below z = -4.7 um, outside the solver window",
   "layers": {
     "Si": {
       "material": "silicon",
@@ -148,25 +158,27 @@
     ]
   },
   "version": "7.27.4413",
-  "generated_at": "2026-12-14T12:53:31.549485+08:00",
-  "generator_git_commit": "6c92ceb91f8e8f063c5b9d7b09ddf0e62737edf0",
+  "generated_at": "2026-12-16T00:13:46.487374+08:00",
+  "generator_git_commit": "127062b1bc84c3b472613c42b84d5e484f9ac993",
   "generator_sha256": {
     "src/batch.py": "369840521dad27ef0fc6283e15c2b6216c8cc941c4d4a06d0ec17509eeae5692",
-    "src/fde.py": "ef412778fc974a80d78abcf14d39038d946efea5dab546e4fc9db45625b1be62",
+    "src/fde.py": "ba7146992c5c3a2ca38d92c21a7d7dc3e0243a4446810fac70ab3ee456d205ab",
     "src/overlaps.py": "9c3830efe56ed0b0799e243f3ada9183408368038ff686eb05aa1fb5e557d19e",
     "src/runtime.py": "6e22bd0c9b077bd4ff9a3a4cb4db729a27892401890c2d7a8d730a2c03dd7a2d",
     "src/stitch.py": "64a8fc383c49c5491ac5fc3391a61e962f69fd1f9c58bcee01e8bbe1bb3f6ad3",
     "src/mesh_pilot.py": "60afa3d6167e11fe438b21a644e81b0fb36971139f6fb39d488faba4e699597f",
     "src/remesh.py": "9263ace4fab4bd83cfbee3c62f9da4edae5bdb47190a904a5cb987a85bc1e411",
     "src/mesh_phase.py": "637a5b93f74dce5020bf2e6fd79459cfa7a504f8d6e67d862d5af33c0323d8cb",
-    "src/family_release.py": "20ab7a127345a63c4d2ee308f0b693e36e0caf0df87d28d31d5f4ff92dc81ff5"
+    "src/family_release.py": "20ab7a127345a63c4d2ee308f0b693e36e0caf0df87d28d31d5f4ff92dc81ff5",
+    "driver/pool_lt600.py": "30e61af19b4443a34d5caed892241a6054afd357720f16a2ed7bc3a39842e8d2",
+    "driver/lt600_release.py": "3f754948ded0e2c3519946163cffb9c58b0474e4c5a4675f76f121e06025987a"
   },
   "sha256": {
-    "sections.npz": "2d9ed941d811ca01f046525fe5fdb2ee65a1071683a09273d9799bf2c7a357c1",
-    "overlaps.npz": "807e4fc9293e13c350eaab0ae8354e8023b9e7aead7648cc9f139fd2e913f09c",
-    "README.md": "a5a214b6dbfbb79a5648f5782f4ddc5b246af8a9def9cdf34970bed1a907c992",
-    "validation.json": "67284443a064f35eca803c9dccc923417117ca7b26228a1ade0ed88f9cbb3411",
-    "family.json": "324e623a73cdf362ad0ab60563d0aa5a8c9f030dbc34421c4a5e1c12a6d39341"
+    "sections.npz": "1ba8fe2c8ea57240cf17ed2b06fd3dcbdc0245b22a12ddb399542fef3fecdcd4",
+    "overlaps.npz": "4f6252f51be1a39a2937fe85e0dddde855e60b9097651b3f032ab6f1ed2f8ed7",
+    "README.md": "c40dcf337ff9fab45ee945f27299ba7647628b70dc996ad4b398e5e857470f8f",
+    "validation.json": "9094e6870d4e4bc6ebee7e8670e78668f975fdfbbeb370630688f3b61622716b",
+    "family.json": "43fe59801e7148bb93ed936dbb18c054004f8e896e8e9cdfe69961f7a37cb3ef"
   },
   "self_sha256_serialization": "UTF-8 JSON, indent=2, ensure_ascii=False, LF, trailing newline, omit sha256.family.json"
 }
