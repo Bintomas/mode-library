@@ -21,7 +21,7 @@
 </div>
 
 > [!NOTE]
-> **状态（2026-12-15）**：六族数据 `lt600_ridge_1550`、`ln400_rib_1310`、`ln400_rib_1550`、`ln400_rib_air_1550`、`ln400_rib_air_1310`、`ln400_strip200_1310` 和调用包 `modelib` 已发布。
+> **状态（2026-12-16）**：六族数据 `lt600_ridge_1550`、`ln400_rib_1310`、`ln400_rib_1550`、`ln400_rib_air_1550`、`ln400_rib_air_1310`、`ln400_strip200_1310` 和调用包 `modelib` 已发布。
 
 <div align="center">
 <table>
@@ -158,21 +158,21 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
   <img src="docs/img/lt600_ridge_1550_neff.jpg" width="820" alt="lt600_ridge_1550 前 8 列模式的有效折射率实部随顶宽的变化">
 </p>
 
-<p align="center"><sub><code>lt600_ridge_1550</code> 里前 8 列模式的有效折射率（实部）随顶宽的变化；每条曲线是库里的一列。Lumerical MODE 直接导出。</sub></p>
+<p align="center"><sub><code>lt600_ridge_1550</code> 里前 8 列模式的有效折射率（实部）随顶宽的变化；每条曲线是库里的一列。Lumerical MODE 直接导出，用的是改用 Malitson 之前（SiO₂ 为 Palik 数据）的版本；换成现在的数据，图里各列的有效折射率变化不超过 7e-6，图上看不出。</sub></p>
 
 <!-- materials:start -->
-材料数据：铌酸锂用 Zelmon 等的 Sellmeier 公式（D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997)），钽酸锂用 Bond 的数据（W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965)），SiO₂ 用 Malitson 的熔融石英 Sellmeier 公式（I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965)）或 Lumerical 材料库里 Palik 的熔融石英数据，Si 用 Lumerical 材料库里 Palik 的数据。每族用的是哪一种、在本族波长处的值，见下表和各族 README 开头。
+材料数据：铌酸锂用 Zelmon 等的 Sellmeier 公式（D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997)），钽酸锂用 Bond 的数据（W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965)），SiO₂ 用 Malitson 的熔融石英 Sellmeier 公式（I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965)），Si 用 Lumerical 材料库里 Palik 的数据。每族用的是哪一种、在本族波长处的值，见下表和各族 README 开头。
 
 | 族 | 薄膜 | SiO₂ | Si | 求解器 |
 |---|---|---|---|---|
-| `lt600_ridge_1550` | LiTaO₃：Bond 1965 | Lumerical 材料库 SiO2 (Glass) - Palik，1.44400 | Palik | MODE 2026 R1（FDE） |
+| `lt600_ridge_1550` | LiTaO₃：Bond 1965 | Malitson 1965，1.444024 | Palik | MODE 2026 R1（FDE） |
 | `ln400_rib_1310` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.446804 | Palik | MODE 2026 R1（FDE） |
 | `ln400_rib_1550` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.444024 | Palik | MODE 2026 R1（FDE） |
 | `ln400_rib_air_1550` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.444024（只有埋氧层） | Palik | MODE 2026 R1（FDE） |
 | `ln400_rib_air_1310` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.446804（只有埋氧层） | Palik | MODE 2026 R1（FDE） |
 | `ln400_strip200_1310` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.446804 | Palik | MODE 2025 R2（EME） |
 
-表里的 SiO₂ 两种来源都是熔融石英，不是沉积膜（PECVD、热氧化等）的实测值；你的工艺不同时，先核对折射率再用。
+SiO₂ 是熔融石英的数据，不是沉积膜（PECVD、热氧化等）的实测值；你的工艺不同时，先核对折射率再用。
 <!-- materials:end -->
 
 ## 方法
@@ -248,7 +248,7 @@ N = \tfrac12\,\mathrm{Re}\!\int\left(\mathbf{E}\times\mathbf{H}^{*}\right)\cdot\
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/img/ln400_rib_1310_taper_vs_eme.jpg" alt="ln400_rib_1310 的 0.80 到 3.00 µm 线性渐变：库外拼接（线）与 Lumerical EME（点）"><br><sub><code>ln400_rib_1310</code>：0.80 → 3.00 µm 线性渐变。线是库外拼接，点是 Lumerical EME（渐变段分 100 格）。</sub></td>
-<td width="50%" valign="top"><img src="docs/img/lt600_ridge_1550_taper_vs_fdtd.jpg" alt="lt600_ridge_1550 的 1.00 到 4.00 µm 线性渐变 TM0 到 TM0：库外拼接（线）与 3D FDTD（点）"><br><sub><code>lt600_ridge_1550</code>：1.00 → 4.00 µm 线性渐变，TM0 进、TM0 出。线是库外拼接，点是 3D FDTD。四个点的斜率从左到右是 0.6、0.3、0.15、0.075：斜率越大差得越多。</sub></td>
+<td width="50%" valign="top"><img src="docs/img/lt600_ridge_1550_taper_vs_fdtd.jpg" alt="lt600_ridge_1550 的 1.00 到 4.00 µm 线性渐变 TM0 到 TM0：库外拼接（线）与 3D FDTD（点）"><br><sub><code>lt600_ridge_1550</code>：1.00 → 4.00 µm 线性渐变，TM0 进、TM0 出。线是库外拼接，点是 3D FDTD。四个点的斜率从左到右是 0.6、0.3、0.15、0.075：斜率越大差得越多。图是改用 Malitson 之前的版本导出的；换成现在的数据，线和点的变化都不超过 4e-5，图上看不出。</sub></td>
 </tr>
 </table>
 

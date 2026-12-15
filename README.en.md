@@ -21,7 +21,7 @@ Solve the modes of each wafer stack and cross-section shape once and store them;
 </div>
 
 > [!NOTE]
-> **Status (2026-12-15)**: six families, `lt600_ridge_1550`, `ln400_rib_1310`, `ln400_rib_1550`, `ln400_rib_air_1550`, `ln400_rib_air_1310` and `ln400_strip200_1310`, and the `modelib` package are released.
+> **Status (2026-12-16)**: six families, `lt600_ridge_1550`, `ln400_rib_1310`, `ln400_rib_1550`, `ln400_rib_air_1550`, `ln400_rib_air_1310` and `ln400_strip200_1310`, and the `modelib` package are released.
 
 <div align="center">
 <table>
@@ -158,21 +158,21 @@ The layer stack, wavelength and width range of every family are listed in [`fami
   <img src="docs/img/lt600_ridge_1550_neff.jpg" width="820" alt="Real part of the effective index of the first 8 mode columns of lt600_ridge_1550 versus top width">
 </p>
 
-<p align="center"><sub>Real part of the effective index of the first 8 mode columns of <code>lt600_ridge_1550</code> versus top width; each curve is one column of the library. Exported directly by Lumerical MODE.</sub></p>
+<p align="center"><sub>Real part of the effective index of the first 8 mode columns of <code>lt600_ridge_1550</code> versus top width; each curve is one column of the library. Exported directly by Lumerical MODE from the version before the switch to Malitson (SiO₂ from Palik); with the current data the effective indices in the plot change by at most 7e-6, which is not visible.</sub></p>
 
 <!-- materials:start -->
-Material data: lithium niobate from the Sellmeier equations of Zelmon et al. (D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997)); lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965)); SiO₂ from Malitson's Sellmeier equation for fused silica (I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965)) or from Palik's fused-silica data in the Lumerical material database; Si from Palik's data in the Lumerical material database. Which one each family uses, and its value at the family's wavelength, is listed below and at the top of each family README.
+Material data: lithium niobate from the Sellmeier equations of Zelmon et al. (D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997)); lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965)); SiO₂ from Malitson's Sellmeier equation for fused silica (I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965)); Si from Palik's data in the Lumerical material database. Which one each family uses, and its value at the family's wavelength, is listed below and at the top of each family README.
 
 | Family | Film | SiO₂ | Si | Solver |
 |---|---|---|---|---|
-| `lt600_ridge_1550` | LiTaO₃: Bond 1965 | Lumerical database SiO2 (Glass) - Palik, 1.44400 | Palik | MODE 2026 R1 (FDE) |
+| `lt600_ridge_1550` | LiTaO₃: Bond 1965 | Malitson 1965, 1.444024 | Palik | MODE 2026 R1 (FDE) |
 | `ln400_rib_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 | Palik | MODE 2026 R1 (FDE) |
 | `ln400_rib_1550` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.444024 | Palik | MODE 2026 R1 (FDE) |
 | `ln400_rib_air_1550` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.444024 (BOX only) | Palik | MODE 2026 R1 (FDE) |
 | `ln400_rib_air_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 (BOX only) | Palik | MODE 2026 R1 (FDE) |
 | `ln400_strip200_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 | Palik | MODE 2025 R2 (EME) |
 
-Both SiO₂ sources are fused silica, not measured values of a deposited film (PECVD, thermal oxide, ...); if your process differs, check the index before using the data.
+The SiO₂ data are for fused silica, not measured values of a deposited film (PECVD, thermal oxide, ...); if your process differs, check the index before using the data.
 <!-- materials:end -->
 
 ## Method
@@ -248,7 +248,7 @@ The ridge-waveguide families were each compared again before release. "Slope" is
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/img/ln400_rib_1310_taper_vs_eme.jpg" alt="ln400_rib_1310, linear taper 0.80 to 3.00 µm: stitching (lines) and Lumerical EME (points)"><br><sub><code>ln400_rib_1310</code>: linear taper 0.80 → 3.00 µm. Lines: stitching outside the solver; points: Lumerical EME (taper divided into 100 cells).</sub></td>
-<td width="50%" valign="top"><img src="docs/img/lt600_ridge_1550_taper_vs_fdtd.jpg" alt="lt600_ridge_1550, linear taper 1.00 to 4.00 µm, TM0 to TM0: stitching (line) and 3D FDTD (points)"><br><sub><code>lt600_ridge_1550</code>: linear taper 1.00 → 4.00 µm, TM0 in, TM0 out. Line: stitching outside the solver; points: 3D FDTD. From left to right the four points have slopes of 0.6, 0.3, 0.15 and 0.075: the steeper the taper, the larger the difference.</sub></td>
+<td width="50%" valign="top"><img src="docs/img/lt600_ridge_1550_taper_vs_fdtd.jpg" alt="lt600_ridge_1550, linear taper 1.00 to 4.00 µm, TM0 to TM0: stitching (line) and 3D FDTD (points)"><br><sub><code>lt600_ridge_1550</code>: linear taper 1.00 → 4.00 µm, TM0 in, TM0 out. Line: stitching outside the solver; points: 3D FDTD. From left to right the four points have slopes of 0.6, 0.3, 0.15 and 0.075: the steeper the taper, the larger the difference. Exported from the version before the switch to Malitson; with the current data the line and the points change by at most 4e-5, which is not visible.</sub></td>
 </tr>
 </table>
 
