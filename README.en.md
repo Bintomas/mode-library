@@ -21,14 +21,14 @@ Solve the modes of each wafer stack and cross-section shape once and store them;
 </div>
 
 > [!NOTE]
-> **Status (2026-12-14)**: three families, `lt600_ridge_1550`, `ln400_rib_1310` and `ln400_strip200_1310`, and the `modelib` package are released.
+> **Status (2026-12-15)**: four families, `lt600_ridge_1550`, `ln400_rib_1310`, `ln400_rib_1550` and `ln400_strip200_1310`, and the `modelib` package are released.
 
 <div align="center">
 <table>
 <tr>
 <td align="center"><b>~40&nbsp;000×&nbsp;faster</b><br><sub>one&nbsp;taper,&nbsp;19&nbsp;lengths:<br>4&nbsp;h&nbsp;45&nbsp;min&nbsp;in&nbsp;EME,<br>0.43&nbsp;s&nbsp;here</sub></td>
 <td align="center"><b>≤&nbsp;0.002</b><br><sub>power&nbsp;difference&nbsp;from&nbsp;3D&nbsp;FDTD<br>for&nbsp;linear&nbsp;tapers,&nbsp;slope&nbsp;up&nbsp;to&nbsp;0.1</sub></td>
-<td align="center"><b>1657&nbsp;cross&#8209;sections</b><br><sub>3&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
+<td align="center"><b>2440&nbsp;cross&#8209;sections</b><br><sub>4&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
 <td align="center"><b>NumPy&nbsp;only</b><br><sub>no&nbsp;solver&nbsp;call<br>at&nbsp;design&nbsp;time</sub></td>
 </tr>
 </table>
@@ -139,15 +139,18 @@ A family is one cross-section shape on one wafer stack. It lives in one folder c
 - `README.md`: a description of the family, its known numerical properties and its validation results;
 - `validation.json`: the point-by-point data of the pre-release comparison.
 
-Mode fields are not stored: for the two ridge-waveguide families a single cross-section takes about 200 MB. All settings needed to regenerate them are recorded in `family.json`.
+Mode fields are not stored: for the ridge-waveguide families a single cross-section takes about 200 MB. All settings needed to regenerate them are recorded in `family.json`.
 
 Released families:
 
 | Family | Platform | Wavelength | Grid | Status |
 |---|---|---|---|---|
 | [`lt600_ridge_1550`](families/lt600_ridge_1550/) | X-cut thin-film lithium tantalate, 600 nm film, single ridge waveguide | 1550&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 32 modes each | published |
-| [`ln400_rib_1310`](families/ln400_rib_1310/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide | 1310&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
+| [`ln400_rib_1310`](families/ln400_rib_1310/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide, SiO₂ top cladding | 1310&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
+| [`ln400_rib_1550`](families/ln400_rib_1550/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide, SiO₂ top cladding | 1550&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
 | [`ln400_strip200_1310`](families/ln400_strip200_1310/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (200 nm thick) | 1310&nbsp;nm | top width 0.2115–1.20 µm, non-uniform steps, 91 cross-sections; only the symmetry class that contains TE0 | published |
+
+The layer stack, wavelength and width range of every family are listed in [`families/index.json`](families/index.json); use it to check whether the cross-section you need is already here.
 
 <p align="center">
   <img src="docs/img/lt600_ridge_1550_neff.jpg" width="820" alt="Real part of the effective index of the first 8 mode columns of lt600_ridge_1550 versus top width">
@@ -217,12 +220,13 @@ Timing (measured on our desktop machines):
 | Reuse the solved modes in the solver, propagate only | about 4 s |
 | This project, matrix product in single-process Python | 1.0–1.5 ms |
 
-The two ridge-waveguide families were each compared again before release. "Slope" is the change in top width of a linear taper divided by its length; "difference" is again the absolute difference in power transmission. The point-by-point numbers are in each family's `README.md` and `validation.json`.
+The ridge-waveguide families were each compared again before release. "Slope" is the change in top width of a linear taper divided by its length; "difference" is again the absolute difference in power transmission. The point-by-point numbers are in each family's `README.md` and `validation.json`.
 
 | Family | Reference | Structures | Result |
 |---|---|---|---|
 | `lt600_ridge_1550` | 3D FDTD (core override mesh 40/20/20 nm) | three linear tapers (0.50 → 4.00, 1.00 → 4.00, 0.18 → 1.00 µm), 4 lengths each, slopes 0.008–0.7 | slope ≤ 0.09: difference ≤ 0.0019; 0.15–0.175: ≤ 0.0066; 0.30–0.35: up to 0.020; 0.60–0.70: up to 0.037 |
-| `ln400_rib_1310` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.00005; TM0 → TM0: ≤ 0.0017; TM0 → TE1: ≤ 0.0017 |
+| `ln400_rib_1310` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.000046; TM0 → TM0: ≤ 0.0017; TM0 → TE1: ≤ 0.0017 |
+| `ln400_rib_1550` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.000037; TM0 → TM0: ≤ 0.00089; TM0 → TE1: ≤ 0.00089 |
 
 <table>
 <tr>
