@@ -158,7 +158,18 @@ The layer stack, wavelength and width range of every family are listed in [`fami
 
 <p align="center"><sub>Real part of the effective index of the first 8 mode columns of <code>lt600_ridge_1550</code> versus top width; each curve is one column of the library. Exported directly by Lumerical MODE.</sub></p>
 
-Material dispersion: lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* **36**, 1674, 1965); lithium niobate from the Sellmeier equations of Zelmon et al. (D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319, 1997).
+<!-- materials:start -->
+Material data: lithium niobate from the Sellmeier equations of Zelmon et al. (D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997)); lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965)); SiO₂ from Malitson's Sellmeier equation for fused silica (I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965)) or from Palik's fused-silica data in the Lumerical material database; Si from Palik's data in the Lumerical material database. Which one each family uses, and its value at the family's wavelength, is listed below and at the top of each family README.
+
+| Family | Film | SiO₂ | Si | Solver |
+|---|---|---|---|---|
+| `lt600_ridge_1550` | LiTaO₃: Bond 1965 | Lumerical database SiO2 (Glass) - Palik, 1.44400 | Palik | MODE 2026 R1 (FDE) |
+| `ln400_rib_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 | Palik | MODE 2026 R1 (FDE) |
+| `ln400_rib_1550` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.444024 | Palik | MODE 2026 R1 (FDE) |
+| `ln400_strip200_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 | Palik | MODE 2025 R2 (EME) |
+
+Both SiO₂ sources are fused silica, not measured values of a deposited film (PECVD, thermal oxide, ...); if your process differs, check the index before using the data.
+<!-- materials:end -->
 
 ## Method
 

@@ -158,7 +158,18 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 
 <p align="center"><sub><code>lt600_ridge_1550</code> 里前 8 列模式的有效折射率（实部）随顶宽的变化；每条曲线是库里的一列。Lumerical MODE 直接导出。</sub></p>
 
-材料色散：钽酸锂用 Bond 的数据（W. L. Bond, *J. Appl. Phys.* **36**, 1674, 1965），铌酸锂用 Zelmon 等人的 Sellmeier 公式（D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319, 1997）。
+<!-- materials:start -->
+材料数据：铌酸锂用 Zelmon 等的 Sellmeier 公式（D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997)），钽酸锂用 Bond 的数据（W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965)），SiO₂ 用 Malitson 的熔融石英 Sellmeier 公式（I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965)）或 Lumerical 材料库里 Palik 的熔融石英数据，Si 用 Lumerical 材料库里 Palik 的数据。每族用的是哪一种、在本族波长处的值，见下表和各族 README 开头。
+
+| 族 | 薄膜 | SiO₂ | Si | 求解器 |
+|---|---|---|---|---|
+| `lt600_ridge_1550` | LiTaO₃：Bond 1965 | Lumerical 材料库 SiO2 (Glass) - Palik，1.44400 | Palik | MODE 2026 R1（FDE） |
+| `ln400_rib_1310` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.446804 | Palik | MODE 2026 R1（FDE） |
+| `ln400_rib_1550` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.444024 | Palik | MODE 2026 R1（FDE） |
+| `ln400_strip200_1310` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.446804 | Palik | MODE 2025 R2（EME） |
+
+表里的 SiO₂ 两种来源都是熔融石英，不是沉积膜（PECVD、热氧化等）的实测值；你的工艺不同时，先核对折射率再用。
+<!-- materials:end -->
 
 ## 方法
 
