@@ -1,0 +1,204 @@
+{
+  "format_version": 1,
+  "family": "ln400_strip400_air_1310",
+  "description": "X-cut LiNbO3 400 nm film, fully etched to the BOX in one step (single 70 deg sidewall, no LN beside the strip, BOX not etched), no top cladding (air), single strip waveguide, top width swept",
+  "wavelength_m": 1.31e-06,
+  "width_um": [
+    0.18,
+    8.0
+  ],
+  "width_step_um": 0.01,
+  "n_sections": 783,
+  "n_modes": 36,
+  "ln_xyz": [
+    2.21996725088,
+    2.145121052551,
+    2.21996725088
+  ],
+  "ln_slab_xyz": [
+    2.21996725088,
+    2.145121052551,
+    2.21996725088
+  ],
+  "ln_axes": "x = propagation (crystal Y, n_o), y = horizontal (crystal Z, n_e), z = vertical (crystal X, n_o)",
+  "ln_material_source": {
+    "model": "constant diagonal index (n_o, n_e, n_o) along (x, y, z)",
+    "n_o": 2.21996725088,
+    "n_e": 2.145121052551,
+    "formula": "Zelmon 1997 Sellmeier evaluated at 1310 nm"
+  },
+  "ln_material_reference": "Zelmon 1997 via refractiveindex.info",
+  "oxide_index": [
+    1.4468043175527274,
+    0.0
+  ],
+  "oxide_source": "Malitson 1965 Sellmeier at 1310 nm (constant index)",
+  "silicon_index": [
+    3.5068525745481187,
+    0.0
+  ],
+  "silicon_note": "Si (Silicon) - Palik; below z = -4.7 um, outside the solver window",
+  "above_cladding": {
+    "material": "<Object defined dielectric>",
+    "index": "1.0",
+    "note": "FDE background; no top cladding: air above the BOX and around the LN strip"
+  },
+  "layers": {
+    "Si": {
+      "material": "silicon",
+      "mesh order": 5.0,
+      "y span": 2.9999999999999997e-05,
+      "z min": -6e-06,
+      "z max": -4.699999999999999e-06,
+      "thickness_m": 1.300000000000001e-06
+    },
+    "BOX": {
+      "material": "oxide",
+      "mesh order": 4.0,
+      "y span": 2.9999999999999997e-05,
+      "z min": -4.7e-06,
+      "z max": 0.0,
+      "thickness_m": 4.7e-06
+    },
+    "cladding": {
+      "material": "none",
+      "note": "no top cladding object; the etched region and everything above the LN are the FDE background (index 1.0)"
+    },
+    "ridge": {
+      "material": "LN_rib",
+      "z min": 0.0,
+      "z max": 4e-07,
+      "sidewall_deg": 70.0,
+      "thickness_m": 4e-07,
+      "mesh order": 2.0,
+      "bottom_minus_top_width_um": 0.291176187412962
+    }
+  },
+  "sidewall_deg": 70.0,
+  "sidewall_deg_last_section": 70.00000000000001,
+  "solver": {
+    "solver type": "2D X normal",
+    "x": 0.0,
+    "y": 0.0,
+    "y span": 1.45e-05,
+    "z min": -2.0000000000000003e-06,
+    "z max": 4e-06,
+    "dy": 8e-08,
+    "dz": 8e-08,
+    "define y mesh by": "maximum mesh step",
+    "define z mesh by": "maximum mesh step",
+    "mesh refinement": "conformal variant 1",
+    "y min bc": "PML",
+    "y max bc": "PML",
+    "z min bc": "PML",
+    "z max bc": "PML",
+    "pml layers": 12.0,
+    "background material": "<Object defined dielectric>",
+    "index": "1.0"
+  },
+  "mesh": {
+    "override x mesh": 0.0,
+    "override y mesh": 1.0,
+    "override z mesh": 1.0,
+    "set maximum mesh step": 1.0,
+    "dy": 1e-08,
+    "dz": 1e-08,
+    "y": 0.0,
+    "y span": 1.12e-05,
+    "z min": -1e-07,
+    "z max": 5e-07,
+    "y min": -5.6e-06,
+    "y max": 5.6e-06
+  },
+  "analysis": {
+    "wavelength": 1.31e-06,
+    "number of trial modes": 36.0,
+    "search": "near n",
+    "use max index": 1.0,
+    "automatically remove pml modes": 0.0,
+    "automatically remove pml modes, read back after the solve": [
+      0.0
+    ],
+    "modes found per section": [
+      36
+    ]
+  },
+  "field_grid": {
+    "y": {
+      "samples": 1193,
+      "bounds_m": [
+        -8.114285714285714e-06,
+        8.11428571428574e-06
+      ],
+      "step_range_m": [
+        9.999999999913507e-09,
+        7.857142857151482e-08
+      ]
+    },
+    "z": {
+      "samples": 159,
+      "bounds_m": [
+        -2.870833333333333e-06,
+        4.874999999999978e-06
+      ],
+      "step_range_m": [
+        9.999999999999692e-09,
+        7.954545454545467e-08
+      ]
+    }
+  },
+  "colors_rgba": {
+    "LN_rib": [
+      0.820004577706569,
+      0.220004577706569,
+      0.179995422293431,
+      1.0
+    ],
+    "LN_slab": [
+      0.14999618524452582,
+      0.6500038147554742,
+      0.3600061036087587,
+      1.0
+    ],
+    "oxide": [
+      0.2,
+      0.5000076295109483,
+      0.8500038147554742,
+      0.14999618524452582
+    ],
+    "silicon": [
+      0.5000076295109483,
+      0.5000076295109483,
+      0.5000076295109483,
+      0.10000762951094835
+    ]
+  },
+  "version": "7.26.4175",
+  "generated_at": "2026-12-16T12:06:31.040671+08:00",
+  "generator_git_commit": "a976dfb9d1a49eb595dc750b67285b616765fe90",
+  "generator_sha256": {
+    "src/ln400.py": "57eaac3bf2ceb443aaf34c8a6a69baf6f1ffb9cd1f819b62cf138a4b51918071",
+    "src/pool.py": "a8c4a64bfee4a4be67d54eff6dc8a2734f84f67aa0473906d0d3671d879954ea",
+    "src/procs.py": "5a0c5e9ff4b8e952ae20e008689fe4b4ccfc6bf86e697734769283c9fe0147f6",
+    "src/overlaps.py": "39f2704ae8eaf8507d8938a9f2e7cb1f4f31a4b0e7578dd203d7ca15db2ac92d",
+    "src/finalize.py": "76c431bc64fb032add18b042695982c07638497c07863952f1326801e33525de",
+    "src/make_validation.py": "0bb91671b0657e21ade39afceeaae63d7c7c7ec6302bbb3d0bc63f85c90cf8df",
+    "src/mesh_phase.py": "570885fb37a05e3384b4636158a6ee312433a70c3143de1326a58b70c9aca52d",
+    "src/make_readme.py": "0189a4ffbae15397d3e8a53fd0f705c21d272a4139b5d3f6d3db0241574f529d",
+    "specs/families/ln400_strip400_air_1310.json": "9f4f24f2e7f5c40eb6e634f6005c62245bb416feea53ed80b7e2e02d1b88dca8"
+  },
+  "uniformity": {
+    "sections_read_back": 783,
+    "sections_with_different_settings": 0,
+    "rib_readback_mismatches": 0,
+    "distinct_field_grids": 1
+  },
+  "sha256": {
+    "sections.npz": "b4403e4311cd700fbd8d458cdd1b0a8dc506cf3eb48f511662236385b822bf2e",
+    "overlaps.npz": "a59cb559efcbdb540ac3aa7fd0e2ba9ab57118a050983e0097a1054977c20383",
+    "README.md": "43bbd09770554d5ad4cbabaff9a84334695635b900e94d9f796497f61ae39b8c",
+    "validation.json": "ef7a0ef40cf60f1e97ebad487075bf7f2c1663dca8c0d4297f43273d7c37d3a3",
+    "family.json": "c73e5532746ca044fea9ad830824aacd94d5b0b93c9ee5deb2977d11720ffa43"
+  },
+  "self_sha256_serialization": "UTF-8 JSON, indent=2, ensure_ascii=False, LF, trailing newline, omit sha256.family.json"
+}
