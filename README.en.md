@@ -20,9 +20,6 @@ Solve the modes of each wafer stack and cross-section shape once and store them;
 
 </div>
 
-> [!NOTE]
-> **Status (2026-12-16)**: ten families, `lt600_ridge_1550`, `ln400_rib_1310`, `ln400_rib_1550`, `ln400_rib_air_1550`, `ln400_rib_air_1310`, `ln400_strip200_1310`, `ln400_strip400_1310`, `ln400_strip400_1550`, `ln400_strip400_air_1310` and `ln400_strip400_air_1550`, and the `modelib` package are released.
-
 <div align="center">
 <table>
 <tr>
@@ -72,7 +69,7 @@ Simulating a slowly varying device with the eigenmode expansion (EME) method tak
 2. compute the mode overlaps between neighbouring cells;
 3. multiply the propagation phases and the interface overlap matrices to obtain the transmission of the whole device.
 
-In our own design flows for thin-film lithium niobate and thin-film lithium tantalate devices, 75–89 % of the EME time goes into step 1. Yet the modes of the same cross-section shape on the same wafer are solved again and again, across devices and across sweeps.
+In our own design flows for thin-film lithium niobate and thin-film lithium tantalate devices, 75–89&nbsp;% of the EME time goes into step 1. Yet the modes of the same cross-section shape on the same wafer are solved again and again, across devices and across sweeps.
 
 This project does step 1 once, ahead of time, and stores the result:
 
@@ -91,12 +88,12 @@ Changing the length, redistributing the lengths of the sections, or choosing ano
   </picture>
 </p>
 
-Clone the repository and run from its root; there is nothing to install. The third line is the self-check and takes about a second:
+Clone the repository and run from its root; there is nothing to install. The third line is the self-check and takes about three seconds:
 
 ```bash
 git clone https://github.com/Bintomas/mode-library.git
 cd mode-library
-python -m unittest tests.test_modelib tests.test_family_lt600 tests.test_family_ln400
+python -m unittest discover -s tests
 ```
 
 The example below computes a 40 µm long taper whose top width goes linearly from 1.00 µm to 4.00 µm, and reads the power fraction from TM0 in to TE1 out (the result is 0.0976):
@@ -111,7 +108,10 @@ print(family.bound_modes(4.00))           # bound modes at this width: name -> c
 power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 ```
 
-`bound_modes`, `mode_index` and `power` use bound modes by default. A mode is bound when its $`\mathrm{Re}(n_\mathrm{eff})`$ exceeds the larger of two values by at least $`10^{-4}`$: the slab edge, i.e. the largest $`\mathrm{Re}(n_\mathrm{eff})`$ among modes with ridge power fraction below 0.05, and the SiO₂ index, read from `oxide_index` in the family's `family.json`. A fully etched cross-section has no slab, and the cladding mode that sets the edge in the solver window lies below SiO₂; the second value keeps modes that leak into the buried oxide from counting as bound.
+`bound_modes`, `mode_index` and `power` use bound modes by default. A mode is bound when its $`\mathrm{Re}(n_\mathrm{eff})`$ exceeds both of the following by at least $`10^{-4}`$:
+
+- the slab edge: the largest $`\mathrm{Re}(n_\mathrm{eff})`$ among modes with ridge power fraction below 0.05;
+- the SiO₂ index, read from `oxide_index` in the family's `family.json`. A fully etched cross-section has no slab, and the cladding mode that sets the edge in the solver window lies below SiO₂; this second value keeps modes that leak into the buried oxide from counting as bound.
 
 The first call to `transmission` replaces the overlap matrices of all interfaces of the family by their nearest unitary matrices, once (about 0.2 s); every later call is only the matrix product (about 9 ms for the 300-step taper above and about 4 ms for 125 steps; 32 modes per cross-section, measured on our desktop).
 
@@ -121,7 +121,7 @@ The package depends only on NumPy. Repository layout:
 |---|---|
 | `modelib/` | the package: load a family, multiply along a path, look up modes by name |
 | `families/` | data, one folder per family |
-| `tests/` | self-checks: `python -m unittest tests.test_modelib tests.test_family_lt600 tests.test_family_ln400` |
+| `tests/` | self-checks (command above) |
 | `docs/img/` | figures for this page: the explanatory figures are drawn schematics, the result figures are exported by Lumerical MODE |
 
 ## Data
@@ -145,18 +145,25 @@ Mode fields are not stored: for the ridge-waveguide families a single cross-sect
 
 Released families:
 
-| Family | Platform | Wavelength | Grid | Status |
-|---|---|---|---|---|
-| [`lt600_ridge_1550`](families/lt600_ridge_1550/) | X-cut thin-film lithium tantalate, 600 nm film, single ridge waveguide | 1550&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 32 modes each | published |
-| [`ln400_rib_1310`](families/ln400_rib_1310/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide, SiO₂ top cladding | 1310&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
-| [`ln400_rib_1550`](families/ln400_rib_1550/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide, SiO₂ top cladding | 1550&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
-| [`ln400_rib_air_1550`](families/ln400_rib_air_1550/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide, no top cladding | 1550&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
-| [`ln400_rib_air_1310`](families/ln400_rib_air_1310/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide, no top cladding | 1310&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
-| [`ln400_strip200_1310`](families/ln400_strip200_1310/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (200 nm thick) | 1310&nbsp;nm | top width 0.2115–1.20 µm, non-uniform steps, 91 cross-sections; only the symmetry class that contains TE0 | published |
-| [`ln400_strip400_1310`](families/ln400_strip400_1310/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (etched down to the BOX), SiO₂ top cladding | 1310&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
-| [`ln400_strip400_1550`](families/ln400_strip400_1550/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (etched down to the BOX), SiO₂ top cladding | 1550&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
-| [`ln400_strip400_air_1310`](families/ln400_strip400_air_1310/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (etched down to the BOX), no top cladding | 1310&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
-| [`ln400_strip400_air_1550`](families/ln400_strip400_air_1550/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (etched down to the BOX), no top cladding | 1550&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
+<!-- families:start -->
+| Family | Film | Cross-section | Top cladding | Wavelength | Sections&nbsp;×&nbsp;modes |
+|---|---|---|---|---|---|
+| [`ln400_rib_1310`](families/ln400_rib_1310/) | LN&nbsp;400&nbsp;nm | ridge | SiO₂ | 1310&nbsp;nm | 783&nbsp;×&nbsp;36 |
+| [`ln400_rib_air_1310`](families/ln400_rib_air_1310/) | LN&nbsp;400&nbsp;nm | ridge | none | 1310&nbsp;nm | 783&nbsp;×&nbsp;36 |
+| [`ln400_rib_1550`](families/ln400_rib_1550/) | LN&nbsp;400&nbsp;nm | ridge | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;36 |
+| [`ln400_rib_air_1550`](families/ln400_rib_air_1550/) | LN&nbsp;400&nbsp;nm | ridge | none | 1550&nbsp;nm | 783&nbsp;×&nbsp;36 |
+| [`ln400_strip400_1310`](families/ln400_strip400_1310/) | LN&nbsp;400&nbsp;nm | strip | SiO₂ | 1310&nbsp;nm | 783&nbsp;×&nbsp;36 |
+| [`ln400_strip400_air_1310`](families/ln400_strip400_air_1310/) | LN&nbsp;400&nbsp;nm | strip | none | 1310&nbsp;nm | 783&nbsp;×&nbsp;36 |
+| [`ln400_strip400_1550`](families/ln400_strip400_1550/) | LN&nbsp;400&nbsp;nm | strip | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;36 |
+| [`ln400_strip400_air_1550`](families/ln400_strip400_air_1550/) | LN&nbsp;400&nbsp;nm | strip | none | 1550&nbsp;nm | 783&nbsp;×&nbsp;36 |
+| [`ln400_strip200_1310`](families/ln400_strip200_1310/) | LN&nbsp;400&nbsp;nm | thin strip ¹ | SiO₂ | 1310&nbsp;nm | 91&nbsp;×&nbsp;40 |
+| [`lt600_ridge_1550`](families/lt600_ridge_1550/) | LT&nbsp;600&nbsp;nm | ridge | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
+
+- **Film**: LN is X-cut thin-film lithium niobate, LT is X-cut thin-film lithium tantalate; the number is the film thickness. All families propagate along crystal Y, with a 4.7 µm buried oxide and 70° sidewalls.
+- **Cross-section**: a ridge keeps a slab on both sides (LN: 200 nm ridge on a 200 nm slab; LT: 300 nm ridge on a 300 nm slab); a strip is fully etched through the film down to the buried oxide; the thin strip is 200 nm tall with no slab.
+- **Top cladding**: the top of the SiO₂ cladding is 3 µm above the original film surface (1 µm for LT); "none" means air above the film.
+- **Grid**: top width 0.18–8.00 µm, one cross-section every 10 nm. ¹ The thin-strip family covers 0.2115–1.20 µm with non-uniform steps and keeps only the symmetry class that contains TE0.
+<!-- families:end -->
 
 The layer stack, wavelength and width range of every family are listed in [`families/index.json`](families/index.json); use it to check whether the cross-section you need is already here.
 
@@ -167,20 +174,18 @@ The layer stack, wavelength and width range of every family are listed in [`fami
 <p align="center"><sub>Real part of the effective index of the first 8 mode columns of <code>lt600_ridge_1550</code> versus top width; each curve is one column of the library. Exported directly by Lumerical MODE from the version before the switch to Malitson (SiO₂ from Palik); with the current data the effective indices in the plot change by at most 7e-6, which is not visible.</sub></p>
 
 <!-- materials:start -->
-Material data: lithium niobate from the Sellmeier equations of Zelmon et al. (D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997)); lithium tantalate from Bond (W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965)); SiO₂ from Malitson's Sellmeier equation for fused silica (I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965)); Si from Palik's data in the Lumerical material database. Which one each family uses, and its value at the family's wavelength, is listed below and at the top of each family README.
+**Material data**: every family uses the four material models below; the values each family uses at its wavelength are also given at the top of its README.
 
-| Family | Film | SiO₂ | Si | Solver |
+| Material | Used for | Source | 1310&nbsp;nm | 1550&nbsp;nm |
 |---|---|---|---|---|
-| `lt600_ridge_1550` | LiTaO₃: Bond 1965 | Malitson 1965, 1.444024 | Palik | MODE 2026 R1 (FDE) |
-| `ln400_rib_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 | Palik | MODE 2026 R1 (FDE) |
-| `ln400_rib_1550` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.444024 | Palik | MODE 2026 R1 (FDE) |
-| `ln400_rib_air_1550` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.444024 (BOX only) | Palik | MODE 2026 R1 (FDE) |
-| `ln400_rib_air_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 (BOX only) | Palik | MODE 2026 R1 (FDE) |
-| `ln400_strip200_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 | Palik | MODE 2025 R2 (EME) |
-| `ln400_strip400_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 | Palik | MODE 2025 R2 (FDE) |
-| `ln400_strip400_1550` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.444024 | Palik | MODE 2026 R1 (FDE) |
-| `ln400_strip400_air_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 (BOX only) | Palik | MODE 2025 R2 (FDE) |
-| `ln400_strip400_air_1550` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.444024 (BOX only) | Palik | MODE 2026 R1 (FDE) |
+| LiNbO₃ | film of the LN families | Zelmon et al., Sellmeier equations | n<sub>o</sub>&nbsp;2.219967<br>n<sub>e</sub>&nbsp;2.145121 | n<sub>o</sub>&nbsp;2.211111<br>n<sub>e</sub>&nbsp;2.137560 |
+| LiTaO₃ | film of the LT family | Bond | — | n<sub>o</sub>&nbsp;2.11895<br>n<sub>e</sub>&nbsp;2.12280 |
+| SiO₂ | buried oxide, top cladding | Malitson, Sellmeier equation for fused silica | 1.446804 | 1.444024 |
+| Si | substrate | Palik, from the Lumerical material database | 3.506853 | 3.476380 |
+
+References: D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997); W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965); I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965).
+
+Solver: the FDE solver of Ansys Lumerical MODE 2026 R1; exceptions: `ln400_strip400_1310`, `ln400_strip400_air_1310` (MODE 2025 R2 FDE); `ln400_strip200_1310` (modes taken from the EME cell modes of MODE 2025 R2). Each family is solved at a single wavelength.
 
 The SiO₂ data are for fused silica, not measured values of a deposited film (PECVD, thermal oxide, ...); if your process differs, check the index before using the data.
 <!-- materials:end -->
@@ -235,7 +240,7 @@ The test case is the taper section of a thin-film lithium tantalate polarization
 | The selected design, mode conversion efficiency | below 0.0001 |
 | Same structure, fundamental-mode through transmission | 0.0001 |
 | 9 control structures (3 structures at 0.9×, 1.0× and 1.1× length) | at most 0.0017 |
-| 3640 candidate structures at 3 lengths each, 10920 values | median 0.0002–0.0005; 99 % within 0.0031; maximum 0.021–0.026, on structures whose conversion efficiency is itself poor |
+| 3640 candidate structures at 3 lengths each, 10920 values | median 0.0002–0.0005; 99&nbsp;% within 0.0031; maximum 0.021–0.026, on structures whose conversion efficiency is itself poor |
 
 Timing (measured on our desktop machines):
 
@@ -245,19 +250,30 @@ Timing (measured on our desktop machines):
 | Reuse the solved modes in the solver, propagate only | about 4 s |
 | This project, matrix product in single-process Python | 1.0–1.5 ms |
 
-The ridge-waveguide families were each compared again before release. "Slope" is the change in top width of a linear taper divided by its length; "difference" is again the absolute difference in power transmission. The point-by-point numbers are in each family's `README.md` and `validation.json`.
+<!-- validation:start -->
+Each family was compared again before release; the point-by-point numbers are in each family's `README.md` and `validation.json`. "Slope" is the change in top width of a linear taper divided by its length; "difference" is again the absolute difference in power transmission.
 
-| Family | Reference | Structures | Result |
+**Thin-film lithium niobate families** against Lumerical EME (taper divided into 100 cells): linear taper 0.80 → 3.00 µm, slopes 0.011–0.11, 19 lengths (20–200 µm); `ln400_strip400_1310` uses 0.80 → 3.50 µm, slopes 0.013–0.14. The table gives the largest difference over the 19 lengths.
+
+| Family | TE0 → TE0 | TM0 → TM0 | TM0 → TE1 |
 |---|---|---|---|
-| `lt600_ridge_1550` | 3D FDTD (core override mesh 40/20/20 nm) | three linear tapers (0.50 → 4.00, 1.00 → 4.00, 0.18 → 1.00 µm), 4 lengths each, slopes 0.008–0.7 | slope ≤ 0.09: difference ≤ 0.0019; 0.15–0.175: ≤ 0.0066; 0.30–0.35: up to 0.020; 0.60–0.70: up to 0.037 |
-| `ln400_rib_1310` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.000046; TM0 → TM0: ≤ 0.0017; TM0 → TE1: ≤ 0.0017 |
-| `ln400_rib_1550` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.000037; TM0 → TM0: ≤ 0.00089; TM0 → TE1: ≤ 0.00089 |
-| `ln400_rib_air_1550` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.000068; TM0 → TM0: ≤ 0.0012; TM0 → TE1: ≤ 0.0013 |
-| `ln400_rib_air_1310` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.000082; TM0 → TM0: ≤ 0.0019; TM0 → TE1: ≤ 0.0018 |
-| `ln400_strip400_1310` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.50 µm, 19 lengths, slopes 0.013–0.14 | TE0 → TE0: ≤ 0.00042; TM0 → TM0: ≤ 0.00032; TM0 → TE1: ≤ 0.00016 |
-| `ln400_strip400_1550` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.00045; TM0 → TM0: ≤ 0.00028; TM0 → TE1: ≤ 0.00020 |
-| `ln400_strip400_air_1310` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.00068; TM0 → TM0: ≤ 0.00066; TM0 → TE1: ≤ 0.00047 |
-| `ln400_strip400_air_1550` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.00032; TM0 → TM0: ≤ 0.0021; TM0 → TE1: ≤ 0.0015 |
+| `ln400_rib_1310` | 0.000046 | 0.0017 | 0.0017 |
+| `ln400_rib_air_1310` | 0.000082 | 0.0019 | 0.0018 |
+| `ln400_rib_1550` | 0.000037 | 0.00089 | 0.00089 |
+| `ln400_rib_air_1550` | 0.000068 | 0.0012 | 0.0013 |
+| `ln400_strip400_1310` | 0.00042 | 0.00032 | 0.00016 |
+| `ln400_strip400_air_1310` | 0.00068 | 0.00066 | 0.00047 |
+| `ln400_strip400_1550` | 0.00045 | 0.00028 | 0.00020 |
+| `ln400_strip400_air_1550` | 0.00032 | 0.0021 | 0.0015 |
+
+`ln400_strip200_1310` is compared on a three-segment taper (top width 0.21 → 0.30 → 0.60 → 1.20 µm) over 261 combinations of segment lengths: median difference 0.00038, all within 0.0049; within 0.0013 when the first two segments are both longer than 10 µm.
+
+**`lt600_ridge_1550`** against 3D FDTD (core override mesh 40/20/20 nm): three linear tapers (0.50 → 4.00, 1.00 → 4.00, 0.18 → 1.00 µm), 4 lengths each, slopes 0.008–0.7. The difference grows with slope:
+
+| Slope | ≤&nbsp;0.09 | 0.15–0.175 | 0.30–0.35 | 0.60–0.70 |
+|---|---|---|---|---|
+| Largest difference | 0.0019 | 0.0066 | 0.020 | 0.037 |
+<!-- validation:end -->
 
 <table>
 <tr>
@@ -285,10 +301,17 @@ Two findings from building the library:
 - All released families are **width tapers of a single waveguide**. Two-waveguide cross-sections, bends and other wafers each need a comparison against a known answer before use. Bent waveguides are covered by the sister project [bend-library](https://github.com/Bintomas/bend-library) (under construction).
 - For linear tapers, judge by the slope (change in top width divided by length): up to a slope of 0.1 the stitched result is within 0.002 of 3D FDTD and can be used directly; 0.1–0.2 is suitable for screening, with a solver re-check before sign-off; steeper tapers are out of scope.
 - The nearest unitary matrix forces every interface to conserve power, so radiation into modes outside the stored set is not counted. **Structures whose key figure is radiation loss** (very steep tapers, facets, tight bends) will look better than they are: tapers with a slope of 0.6–0.7 differ by 0.017–0.037.
-- **Phase.** The transfer matrix is complex and carries phase. The phase at a single port has no meaning on its own (the overall phase of a mode field is arbitrary); compare phase differences between the same pair of ports, for example between two lengths of one device or between the two arms of an interferometer. The change of phase with length has been checked against Lumerical EME: for the 0.80 → 3.00 µm taper at lengths of 20–200 µm, TE0 differs by at most 0.008 rad (`ln400_rib_1550`, `ln400_rib_air_1550`). This validates the stitching; the effective indices themselves still carry the error of the mode-solver mesh, which the library and EME share and the comparison cannot reveal. On `ln400_rib_1310`, refining the vertical mesh from 10 nm to 5 nm changes the effective index by 4–9 × 10⁻⁵ for TE0 and about 2 × 10⁻⁴ for TM0, i.e. 0.2–1 rad per millimetre. In interferometers whose two arms share the same cross-section this cancels; with unequal arm lengths, or when absolute phase matters (for example a resonance position), it has to be included. Each family has one wavelength, so the group index is not available.
-- **Long tapers through a polarization-hybridization region**: where the effective-index curves of two modes avoid each other, the amount of mode conversion is very sensitive to the minimum gap between the curves. The mode-solver mesh near the ridge is 10 nm × 10 nm; the position of the ridge sidewall within a mesh cell cycles with the top width, which leaves 0.4–0.5 % uncertainty in that gap. Computing the same taper from four different "one cross-section every 40 nm" subsets changes the conversion by at most: 0.0024 for the 1.00 → 4.00 µm taper of `lt600_ridge_1550` at a length of 160 µm; 0.0033 at 150 µm and 0.0028 at 200 µm for the 0.80 → 3.00 µm taper of `ln400_rib_1310`. Fundamental-mode transmission is not affected. In the subset table of each family's `README.md`, the minimum gap in the "all cross-sections" row is the smallest sampled value, while each subset row gives a three-point interpolated value; the two cannot be compared directly.
+- **Phase**: the transfer matrix is complex and carries phase.
+  - The phase at a single port has no meaning on its own (the overall phase of a mode field is arbitrary); compare phase differences between the same pair of ports, for example between two lengths of one device or between the two arms of an interferometer.
+  - The change of the stitched phase with length has been checked against Lumerical EME: for the 0.80 → 3.00 µm taper at lengths of 20–200 µm, TE0 differs by at most 0.008 rad (`ln400_rib_1550`, `ln400_rib_air_1550`).
+  - The effective indices themselves still carry the error of the mode-solver mesh, which the library and EME share and the comparison above cannot reveal. On `ln400_rib_1310`, refining the vertical mesh from 10 nm to 5 nm changes the effective index by 4–9 × 10⁻⁵ for TE0 and about 2 × 10⁻⁴ for TM0, i.e. 0.2–1 rad per millimetre. In interferometers whose two arms share the same cross-section this cancels; with unequal arm lengths, or when absolute phase matters (for example a resonance position), it has to be included.
+  - Each family has one wavelength, so the group index is not available.
+- **Long tapers through a polarization-hybridization region**: where the effective-index curves of two modes avoid each other, the amount of mode conversion is very sensitive to the minimum gap between the curves. Fundamental-mode transmission is not affected.
+  - The mode-solver mesh near the ridge is 10 nm × 10 nm; the position of the ridge sidewall within a mesh cell cycles with the top width, which leaves 0.4–0.5&nbsp;% uncertainty in that gap.
+  - Computing the same taper from four different "one cross-section every 40 nm" subsets changes the conversion by at most: 0.0024 for the 1.00 → 4.00 µm taper of `lt600_ridge_1550` at a length of 160 µm; 0.0033 at 150 µm and 0.0028 at 200 µm for the 0.80 → 3.00 µm taper of `ln400_rib_1310`.
+  - In the subset table of each family's `README.md`, the minimum gap in the "all cross-sections" row is the smallest sampled value, while each subset row gives a three-point interpolated value; the two cannot be compared directly.
 - Mode names follow the polarization fraction of each cross-section. Inside a hybridization region the names are unreliable, and at a few cross-sections a name lands on a different column; do not place the input or output of a device inside such a region. The affected widths are listed in each family's `README.md`.
-- For structures close to a specification threshold, the stitched result and the solver result may fall on opposite sides of the threshold (about 5 % of our sample). **Re-check the final design once in a full solver.**
+- For structures close to a specification threshold, the stitched result and the solver result may fall on opposite sides of the threshold (about 5&nbsp;% of our sample). **Re-check the final design once in a full solver.**
 - Each family of data is valid only for the layer stack, material model and wavelength recorded with it.
 
 ## How the library is maintained
