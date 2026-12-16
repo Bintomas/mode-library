@@ -111,6 +111,8 @@ print(family.bound_modes(4.00))           # bound modes at this width: name -> c
 power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 ```
 
+`bound_modes`, `mode_index` and `power` use bound modes by default. A mode is bound when its $`\mathrm{Re}(n_\mathrm{eff})`$ exceeds the larger of two values by at least $`10^{-4}`$: the slab edge, i.e. the largest $`\mathrm{Re}(n_\mathrm{eff})`$ among modes with ridge power fraction below 0.05, and the SiO₂ index, read from `oxide_index` in the family's `family.json`. A fully etched cross-section has no slab, and the cladding mode that sets the edge in the solver window lies below SiO₂; the second value keeps modes that leak into the buried oxide from counting as bound.
+
 The first call to `transmission` replaces the overlap matrices of all interfaces of the family by their nearest unitary matrices, once (about 0.2 s); every later call is only the matrix product (about 9 ms for the 300-step taper above and about 4 ms for 125 steps; 32 modes per cross-section, measured on our desktop).
 
 The package depends only on NumPy. Repository layout:

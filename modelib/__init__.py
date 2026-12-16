@@ -18,8 +18,12 @@ class Family:
     """A width grid with one tracked modal basis at each sampled cross section."""
 
     def __init__(self, w_um, neff, te_fraction, ridge_fraction, native_mode, overlap_conj, wavelength_m,
-                 *, clamp_negative_imag=True):
-        """Clamp negative imaginary neff by default to prevent numerical gain near cutoff."""
+                 *, clamp_negative_imag=True, cladding_index=None):
+        """Clamp negative imaginary neff by default to prevent numerical gain near cutoff.
+
+        cladding_index is the highest index outside the waveguide core (the buried oxide for the
+        published families). A bound mode must lie above it as well as above the slab modes.
+        """
         self.w_um = np.asarray(w_um, dtype=float)
         self.neff = np.asarray(neff, dtype=complex)
         self.te_fraction = np.asarray(te_fraction, dtype=float)
@@ -28,6 +32,9 @@ class Family:
         self.overlap_conj = np.asarray(overlap_conj, dtype=complex)
         self.wavelength_m = float(wavelength_m)
         self.clamp_negative_imag = bool(clamp_negative_imag)
+        self.cladding_index = None if cladding_index is None else float(cladding_index)
+        if self.cladding_index is not None and not (np.isfinite(self.cladding_index) and self.cladding_index > 0):
+            raise ValueError("Cladding index must be positive and finite")
         if (self.w_um.ndim != 1 or not len(self.w_um) or not np.isfinite(self.w_um).all()
                 or np.any(np.diff(self.w_um) <= 0)):
             raise ValueError("Widths must be a finite, nonempty, increasing vector")
@@ -71,7 +78,8 @@ class Family:
                                                retained[1:, :, None], retained[:-1, None, :]]
         return Family(self.w_um[sel], *(np.take_along_axis(a[sel], retained, axis=1) for a in
                       (self.neff, self.te_fraction, self.ridge_fraction, self.native_mode)),
-                      overlap, self.wavelength_m, clamp_negative_imag=self.clamp_negative_imag)
+                      overlap, self.wavelength_m, clamp_negative_imag=self.clamp_negative_imag,
+                      cladding_index=self.cladding_index)
 
     def section_index(self, width_um):
         """Return the nearest sampled basis; a midpoint tie selects the wider section."""
@@ -84,9 +92,15 @@ class Family:
         te = self.te_fraction[section]
         eligible = te != .5
         if bound_only:
+            # Edge: the highest slab-like mode, and never below the cladding. Fully etched strips have
+            # no slab, so without the cladding floor a mode in the solver window would set the edge
+            # and modes leaking into the buried oxide would count as bound.
             slab = self.ridge_fraction[section] < .05
-            if np.any(slab):
-                eligible &= real_neff >= real_neff[slab].max() + 1e-4
+            floors = [real_neff[slab].max()] if np.any(slab) else []
+            if self.cladding_index is not None:
+                floors.append(self.cladding_index)
+            if floors:
+                eligible &= real_neff >= max(floors) + 1e-4
 
         columns = np.flatnonzero(eligible)
         order = np.lexsort((self.native_mode[section, columns], -real_neff[columns]))
@@ -243,8 +257,10 @@ def load_family(folder, *, clamp_negative_imag=True):
     """Load a family, suppressing numerical gain from negative imaginary neff by default."""
     folder = Path(folder)
     metadata = json.loads((folder / "family.json").read_text(encoding="utf-8"))
+    oxide = metadata.get("oxide_index")
+    cladding_index = None if oxide is None else float(np.ravel(oxide)[0])
     with np.load(folder / "sections.npz", allow_pickle=False) as sec, \
             np.load(folder / "overlaps.npz", allow_pickle=False) as overlap:
         return Family(*(sec[key] for key in ("w_um", "neff", "te_fraction", "ridge_fraction", "native_mode")),
                       overlap["overlap_conj"], metadata["wavelength_m"],
-                      clamp_negative_imag=clamp_negative_imag)
+                      clamp_negative_imag=clamp_negative_imag, cladding_index=cladding_index)

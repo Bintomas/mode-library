@@ -1,10 +1,12 @@
 """Power, phase, and composition checks for the public modal-family interface."""
 
+import json
 import unittest
+from pathlib import Path
 
 import numpy as np
 
-from modelib import Family
+from modelib import Family, load_family
 
 
 class FamilyTests(unittest.TestCase):
@@ -49,6 +51,29 @@ class FamilyTests(unittest.TestCase):
                 self.assertLessEqual(error, 1e-9)
                 self.assertLessEqual(power, 1+1e-6)
         np.testing.assert_allclose(family.dwell_lengths(path), [4., 8., 4.], atol=1e-12)
+
+    def test_cladding_floor_excludes_modes_leaking_into_oxide(self):
+        # Column 4 is a slab-like mode far below the oxide, as in a fully etched strip whose
+        # solver window holds a cladding mode; column 3 lies below the oxide index and leaks.
+        neff = np.array([[1.9, 1.5, 1.4445, 1.4435, 1.30]])
+        args = ([1.0], neff, [[.95, .05, .9, .1, .9]], [[.8, .6, .4, .3, .01]], [[1, 2, 3, 4, 5]],
+                np.empty((0, 5, 5)), 1550e-9)
+        without, floored = Family(*args), Family(*args, cladding_index=1.444)
+        print(f"modelib bound without floor={without.bound_modes(1.)}, with floor={floored.bound_modes(1.)}")
+        self.assertEqual(without.bound_modes(1.), {"TE0": 0, "TM0": 1, "TE1": 2, "TM1": 3})
+        self.assertEqual(floored.bound_modes(1.), {"TE0": 0, "TM0": 1, "TE1": 2})
+        self.assertEqual(floored.subset(1., 1.).bound_modes(1.), floored.bound_modes(1.))
+        with self.assertRaises(ValueError):
+            floored.mode_index(1., "TM1")
+        self.assertEqual(floored.mode_index(1., "TM1", bound_only=False), 3)
+        with self.assertRaises(ValueError):
+            Family(*args, cladding_index=float("nan"))
+
+    def test_load_family_reads_oxide_index_as_floor(self):
+        for folder in sorted((Path(__file__).resolve().parents[1] / "families").glob("*/family.json")):
+            with self.subTest(family=folder.parent.name):
+                oxide = json.loads(folder.read_text(encoding="utf-8"))["oxide_index"]
+                self.assertEqual(load_family(folder.parent).cladding_index, float(np.ravel(oxide)[0]))
 
 
 if __name__ == "__main__":
