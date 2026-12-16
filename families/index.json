@@ -128,6 +128,27 @@
       "n_modes": 36,
       "mode_set": "all",
       "checked_against": "Lumerical EME"
+    },
+    {
+      "name": "ln400_strip400_1310",
+      "material": "LiNbO3",
+      "cut": "X",
+      "propagation": "crystal Y",
+      "film_nm": 400,
+      "structure": "strip",
+      "core_nm": 400,
+      "slab_nm": 0,
+      "cladding": "SiO2",
+      "cladding_top_above_film_um": 3.0,
+      "box_um": 4.7,
+      "sidewall_deg": 70.0,
+      "wavelength_nm": 1310,
+      "width_um": [0.18, 8.0],
+      "width_step_um": 0.01,
+      "n_sections": 783,
+      "n_modes": 36,
+      "mode_set": "all",
+      "checked_against": "Lumerical EME"
     }
   ]
 }
