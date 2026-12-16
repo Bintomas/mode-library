@@ -21,14 +21,14 @@ Solve the modes of each wafer stack and cross-section shape once and store them;
 </div>
 
 > [!NOTE]
-> **Status (2026-12-16)**: six families, `lt600_ridge_1550`, `ln400_rib_1310`, `ln400_rib_1550`, `ln400_rib_air_1550`, `ln400_rib_air_1310` and `ln400_strip200_1310`, and the `modelib` package are released.
+> **Status (2026-12-16)**: seven families, `lt600_ridge_1550`, `ln400_rib_1310`, `ln400_rib_1550`, `ln400_rib_air_1550`, `ln400_rib_air_1310`, `ln400_strip200_1310` and `ln400_strip400_1310`, and the `modelib` package are released.
 
 <div align="center">
 <table>
 <tr>
 <td align="center"><b>~40&nbsp;000×&nbsp;faster</b><br><sub>one&nbsp;taper,&nbsp;19&nbsp;lengths:<br>4&nbsp;h&nbsp;45&nbsp;min&nbsp;in&nbsp;EME,<br>0.43&nbsp;s&nbsp;here</sub></td>
 <td align="center"><b>≤&nbsp;0.002</b><br><sub>power&nbsp;difference&nbsp;from&nbsp;3D&nbsp;FDTD<br>for&nbsp;linear&nbsp;tapers,&nbsp;slope&nbsp;up&nbsp;to&nbsp;0.1</sub></td>
-<td align="center"><b>4006&nbsp;cross&#8209;sections</b><br><sub>6&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
+<td align="center"><b>4789&nbsp;cross&#8209;sections</b><br><sub>7&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
 <td align="center"><b>NumPy&nbsp;only</b><br><sub>no&nbsp;solver&nbsp;call<br>at&nbsp;design&nbsp;time</sub></td>
 </tr>
 </table>
@@ -153,6 +153,7 @@ Released families:
 | [`ln400_rib_air_1550`](families/ln400_rib_air_1550/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide, no top cladding | 1550&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
 | [`ln400_rib_air_1310`](families/ln400_rib_air_1310/) | X-cut thin-film lithium niobate, 400 nm film, single ridge waveguide, no top cladding | 1310&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
 | [`ln400_strip200_1310`](families/ln400_strip200_1310/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (200 nm thick) | 1310&nbsp;nm | top width 0.2115–1.20 µm, non-uniform steps, 91 cross-sections; only the symmetry class that contains TE0 | published |
+| [`ln400_strip400_1310`](families/ln400_strip400_1310/) | X-cut thin-film lithium niobate, 400 nm film, fully etched single strip (etched down to the BOX), SiO₂ top cladding | 1310&nbsp;nm | top width 0.18–8.00 µm in 10 nm steps, 783 cross-sections, 36 modes each | published |
 
 The layer stack, wavelength and width range of every family are listed in [`families/index.json`](families/index.json); use it to check whether the cross-section you need is already here.
 
@@ -173,6 +174,7 @@ Material data: lithium niobate from the Sellmeier equations of Zelmon et al. (D.
 | `ln400_rib_air_1550` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.444024 (BOX only) | Palik | MODE 2026 R1 (FDE) |
 | `ln400_rib_air_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 (BOX only) | Palik | MODE 2026 R1 (FDE) |
 | `ln400_strip200_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 | Palik | MODE 2025 R2 (EME) |
+| `ln400_strip400_1310` | LiNbO₃: Zelmon 1997 | Malitson 1965, 1.446804 | Palik | MODE 2025 R2 (FDE) |
 
 The SiO₂ data are for fused silica, not measured values of a deposited film (PECVD, thermal oxide, ...); if your process differs, check the index before using the data.
 <!-- materials:end -->
@@ -246,6 +248,7 @@ The ridge-waveguide families were each compared again before release. "Slope" is
 | `ln400_rib_1550` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.000037; TM0 → TM0: ≤ 0.00089; TM0 → TE1: ≤ 0.00089 |
 | `ln400_rib_air_1550` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.000068; TM0 → TM0: ≤ 0.0012; TM0 → TE1: ≤ 0.0013 |
 | `ln400_rib_air_1310` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.00 µm, 19 lengths, slopes 0.011–0.11 | TE0 → TE0: ≤ 0.000082; TM0 → TM0: ≤ 0.0019; TM0 → TE1: ≤ 0.0018 |
+| `ln400_strip400_1310` | Lumerical EME, taper divided into 100 cells | linear taper 0.80 → 3.50 µm, 19 lengths, slopes 0.013–0.14 | TE0 → TE0: ≤ 0.00042; TM0 → TM0: ≤ 0.00032; TM0 → TE1: ≤ 0.00016 |
 
 <table>
 <tr>
