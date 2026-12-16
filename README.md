@@ -21,14 +21,14 @@
 </div>
 
 > [!NOTE]
-> **状态（2026-12-16）**：八族数据 `lt600_ridge_1550`、`ln400_rib_1310`、`ln400_rib_1550`、`ln400_rib_air_1550`、`ln400_rib_air_1310`、`ln400_strip200_1310`、`ln400_strip400_1310`、`ln400_strip400_1550` 和调用包 `modelib` 已发布。
+> **状态（2026-12-16）**：九族数据 `lt600_ridge_1550`、`ln400_rib_1310`、`ln400_rib_1550`、`ln400_rib_air_1550`、`ln400_rib_air_1310`、`ln400_strip200_1310`、`ln400_strip400_1310`、`ln400_strip400_1550`、`ln400_strip400_air_1550` 和调用包 `modelib` 已发布。
 
 <div align="center">
 <table>
 <tr>
 <td align="center"><b>约&nbsp;4&nbsp;万倍</b><br><sub>同一根渐变扫&nbsp;19&nbsp;个长度<br>EME&nbsp;4&nbsp;小时&nbsp;45&nbsp;分，本项目&nbsp;0.43&nbsp;s</sub></td>
 <td align="center"><b>≤&nbsp;0.002</b><br><sub>斜率不超过&nbsp;0.1&nbsp;的线性渐变<br>与&nbsp;3D&nbsp;FDTD&nbsp;的功率传输之差</sub></td>
-<td align="center"><b>8&nbsp;族&nbsp;·&nbsp;5572&nbsp;个截面</b><br><sub>薄膜铌酸锂&nbsp;400&nbsp;nm<br>薄膜钽酸锂&nbsp;600&nbsp;nm</sub></td>
+<td align="center"><b>9&nbsp;族&nbsp;·&nbsp;6355&nbsp;个截面</b><br><sub>薄膜铌酸锂&nbsp;400&nbsp;nm<br>薄膜钽酸锂&nbsp;600&nbsp;nm</sub></td>
 <td align="center"><b>只依赖&nbsp;NumPy</b><br><sub>设计器件时<br>不调用求解器</sub></td>
 </tr>
 </table>
@@ -155,6 +155,7 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 | [`ln400_strip200_1310`](families/ln400_strip200_1310/) | X 切薄膜铌酸锂，膜厚 400 nm，全刻蚀单根细条（条厚 200 nm） | 1310&nbsp;nm | 顶宽 0.2115–1.20 µm，不等间距，共 91 个截面；只含 TE0 所在的一类对称模式 | 已&NoBreak;发&NoBreak;布 |
 | [`ln400_strip400_1310`](families/ln400_strip400_1310/) | X 切薄膜铌酸锂，膜厚 400 nm，全刻蚀单根条（刻到埋氧层），SiO₂ 上包层 | 1310&nbsp;nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 36 个模式 | 已&NoBreak;发&NoBreak;布 |
 | [`ln400_strip400_1550`](families/ln400_strip400_1550/) | X 切薄膜铌酸锂，膜厚 400 nm，全刻蚀单根条（刻到埋氧层），SiO₂ 上包层 | 1550&nbsp;nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 36 个模式 | 已&NoBreak;发&NoBreak;布 |
+| [`ln400_strip400_air_1550`](families/ln400_strip400_air_1550/) | X 切薄膜铌酸锂，膜厚 400 nm，全刻蚀单根条（刻到埋氧层），无上包层 | 1550&nbsp;nm | 顶宽 0.18–8.00 µm，每 10 nm 一个，共 783 个截面，每个 36 个模式 | 已&NoBreak;发&NoBreak;布 |
 
 各族的层结构、波长和顶宽范围汇总在 [`families/index.json`](families/index.json)，可以用它查库里有没有要用的截面。
 
@@ -177,6 +178,7 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 | `ln400_strip200_1310` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.446804 | Palik | MODE 2025 R2（EME） |
 | `ln400_strip400_1310` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.446804 | Palik | MODE 2025 R2（FDE） |
 | `ln400_strip400_1550` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.444024 | Palik | MODE 2026 R1（FDE） |
+| `ln400_strip400_air_1550` | LiNbO₃：Zelmon 1997 | Malitson 1965，1.444024（只有埋氧层） | Palik | MODE 2026 R1（FDE） |
 
 SiO₂ 是熔融石英的数据，不是沉积膜（PECVD、热氧化等）的实测值；你的工艺不同时，先核对折射率再用。
 <!-- materials:end -->
@@ -252,6 +254,7 @@ N = \tfrac12\,\mathrm{Re}\!\int\left(\mathbf{E}\times\mathbf{H}^{*}\right)\cdot\
 | `ln400_rib_air_1310` | Lumerical EME，渐变段分 100 格 | 0.80 → 3.00 µm 线性渐变，19 个长度，斜率 0.011–0.11 | TE0 → TE0：差 ≤ 0.000082；TM0 → TM0：≤ 0.0019；TM0 → TE1：≤ 0.0018 |
 | `ln400_strip400_1310` | Lumerical EME，渐变段分 100 格 | 0.80 → 3.50 µm 线性渐变，19 个长度，斜率 0.013–0.14 | TE0 → TE0：差 ≤ 0.00042；TM0 → TM0：≤ 0.00032；TM0 → TE1：≤ 0.00016 |
 | `ln400_strip400_1550` | Lumerical EME，渐变段分 100 格 | 0.80 → 3.00 µm 线性渐变，19 个长度，斜率 0.011–0.11 | TE0 → TE0：差 ≤ 0.00045；TM0 → TM0：≤ 0.00028；TM0 → TE1：≤ 0.00020 |
+| `ln400_strip400_air_1550` | Lumerical EME，渐变段分 100 格 | 0.80 → 3.00 µm 线性渐变，19 个长度，斜率 0.011–0.11 | TE0 → TE0：差 ≤ 0.00032；TM0 → TM0：≤ 0.0021；TM0 → TE1：≤ 0.0015 |
 
 <table>
 <tr>
