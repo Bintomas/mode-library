@@ -8,7 +8,7 @@
 |---|---|---|---|
 | LiNbO₃（X 切） | 细条 | Zelmon 等的 Sellmeier 公式（D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997)） | n_o = 2.211111（传播方向、竖直方向），n_e = 2.137560（横向） |
 | SiO₂ | 埋氧层和上包层 | 常数 1.444，即 Malitson 的熔融石英 Sellmeier 公式（I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965)）在 1550 nm 的值 1.444024 取三位小数 | 1.444000 |
-| Si | 衬底（求解窗口里含它最上面的一层） | Lumerical 材料库的 "Si (Silicon) - Palik" | 3.476679 |
+| Si | 衬底（求解窗口里含它最上面的一层） | Lumerical 材料库的 "Si (Silicon) - Palik" | 3.476380 |
 
 求解器：Ansys Lumerical MODE 2025 R2（7.26.4175）的 EME（本族的模式取自已求解 EME 模型的格模式）。只在 1550 nm 一个波长求解，各材料取这个波长处的值。
 

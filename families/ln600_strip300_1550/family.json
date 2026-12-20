@@ -52,7 +52,7 @@
   ],
   "oxide_source": "constant 1.444 = the Malitson 1965 Sellmeier value at 1550 nm (1.444024) rounded to three decimals",
   "silicon_index": [
-    3.476679,
+    3.4763795526495227,
     0.0
   ],
   "silicon_note": "Si (Silicon) - Palik; the top 0.9 um of the substrate is inside the solver window",
@@ -169,7 +169,7 @@
   "sha256": {
     "sections.npz": "433d97901cc4102bed052016202b25ee2bdf8969e2919c1684d94646920fc641",
     "overlaps.npz": "bf0f0c2cfe1656b8cbf702a66dcbcb2aa20ddf0204fc8065d254c853a20b1ec3",
-    "README.md": "9655f7884589bca0133f809afd77da8df1e8b34ab10715a488b6d3d673967735",
+    "README.md": "0ed699902133bbd533044c389564455166550d3ab1051f05276aa4d341c6be6b",
     "validation.json": "ed69bc38fb5eeedb92bd46ef32bb04d708c94bb74256347620d46504cef324ac"
   }
 }
