@@ -212,6 +212,28 @@
       "n_modes": 36,
       "mode_set": "all",
       "checked_against": "Lumerical EME"
+    },
+    {
+      "name": "ln600_strip300_1550",
+      "material": "LiNbO3",
+      "cut": "X",
+      "propagation": "crystal Y",
+      "film_nm": 600,
+      "structure": "strip",
+      "core_nm": 300,
+      "slab_nm": 0,
+      "cladding": "SiO2",
+      "cladding_top_above_film_um": 1.0,
+      "box_um": 4.7,
+      "sidewall_deg": 70.0,
+      "wavelength_nm": 1550,
+      "width_um": [0.182, 1.0],
+      "width_step_um": null,
+      "n_sections": 91,
+      "n_modes": 40,
+      "mode_set": "TE0 symmetry class",
+      "checked_against": "Lumerical EME",
+      "note": "The upper 300 nm of the film is removed everywhere; the strip is the remaining 300 nm etched through to the BOX."
     }
   ]
 }
