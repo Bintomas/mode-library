@@ -25,7 +25,7 @@ Solve the modes of each wafer stack and cross-section shape once and store them;
 <tr>
 <td align="center"><b>~40&nbsp;000×&nbsp;faster</b><br><sub>one&nbsp;taper,&nbsp;19&nbsp;lengths:<br>4&nbsp;h&nbsp;45&nbsp;min&nbsp;in&nbsp;EME,<br>0.43&nbsp;s&nbsp;here</sub></td>
 <td align="center"><b>≤&nbsp;0.002</b><br><sub>power&nbsp;difference&nbsp;from&nbsp;3D&nbsp;FDTD<br>for&nbsp;linear&nbsp;tapers,&nbsp;slope&nbsp;up&nbsp;to&nbsp;0.1</sub></td>
-<td align="center"><b>7229&nbsp;cross&#8209;sections</b><br><sub>11&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
+<td align="center"><b>8012&nbsp;cross&#8209;sections</b><br><sub>12&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
 <td align="center"><b>NumPy&nbsp;only</b><br><sub>no&nbsp;solver&nbsp;call<br>at&nbsp;design&nbsp;time</sub></td>
 </tr>
 </table>
@@ -158,6 +158,7 @@ Released families:
 | [`ln400_strip400_air_1550`](families/ln400_strip400_air_1550/) | LN&nbsp;400&nbsp;nm | strip | none | 1550&nbsp;nm | 783&nbsp;×&nbsp;36 |
 | [`ln400_strip200_1310`](families/ln400_strip200_1310/) | LN&nbsp;400&nbsp;nm | thin strip ¹ | SiO₂ | 1310&nbsp;nm | 91&nbsp;×&nbsp;40 |
 | [`ln600_strip300_1550`](families/ln600_strip300_1550/) | LN&nbsp;600&nbsp;nm | thin strip ¹ | SiO₂ | 1550&nbsp;nm | 91&nbsp;×&nbsp;40 |
+| [`lt600_ridge_1310`](families/lt600_ridge_1310/) | LT&nbsp;600&nbsp;nm | ridge | SiO₂ | 1310&nbsp;nm | 783&nbsp;×&nbsp;32 |
 | [`lt600_ridge_1550`](families/lt600_ridge_1550/) | LT&nbsp;600&nbsp;nm | ridge | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
 
 - **Film**: LN is X-cut thin-film lithium niobate, LT is X-cut thin-film lithium tantalate; the number is the film thickness. All families propagate along crystal Y, with a 4.7 µm buried oxide and 70° sidewalls.
@@ -180,13 +181,13 @@ The layer stack, wavelength and width range of every family are listed in [`fami
 | Material | Used for | Source | 1310&nbsp;nm | 1550&nbsp;nm |
 |---|---|---|---|---|
 | LiNbO₃ | film of the LN families | Zelmon et al., Sellmeier equations | n<sub>o</sub>&nbsp;2.219967<br>n<sub>e</sub>&nbsp;2.145121 | n<sub>o</sub>&nbsp;2.211111<br>n<sub>e</sub>&nbsp;2.137560 |
-| LiTaO₃ | film of the LT family | Bond | — | n<sub>o</sub>&nbsp;2.11895<br>n<sub>e</sub>&nbsp;2.12280 |
+| LiTaO₃ | film of the LT family | Bond | n<sub>o</sub>&nbsp;2.12670<br>n<sub>e</sub>&nbsp;2.13036 | n<sub>o</sub>&nbsp;2.11895<br>n<sub>e</sub>&nbsp;2.12280 |
 | SiO₂ | buried oxide, top cladding | Malitson, Sellmeier equation for fused silica | 1.446804 | 1.444024 |
 | Si | substrate | Palik, from the Lumerical material database | 3.506853 | 3.476380 |
 
 References: D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997); W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965); I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965).
 
-Solver: the FDE solver of Ansys Lumerical MODE 2026 R1; exceptions: `ln400_strip400_1310`, `ln400_strip400_air_1310` (MODE 2025 R2 FDE); `ln400_strip200_1310`, `ln600_strip300_1550` (modes taken from the EME cell modes of MODE 2025 R2). Each family is solved at a single wavelength.
+Solver: the FDE solver of Ansys Lumerical MODE 2026 R1; exceptions: `ln400_strip400_1310`, `ln400_strip400_air_1310`, `lt600_ridge_1310` (MODE 2025 R2 FDE); `ln400_strip200_1310`, `ln600_strip300_1550` (modes taken from the EME cell modes of MODE 2025 R2). Each family is solved at a single wavelength.
 
 Exception: `ln600_strip300_1550` uses a constant 1.444 for SiO₂ (the 1550&nbsp;nm value above rounded to three decimals, lower by 0.000024).
 

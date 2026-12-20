@@ -25,7 +25,7 @@
 <tr>
 <td align="center"><b>约&nbsp;4&nbsp;万倍</b><br><sub>同一根渐变扫&nbsp;19&nbsp;个长度<br>EME&nbsp;4&nbsp;小时&nbsp;45&nbsp;分，本项目&nbsp;0.43&nbsp;s</sub></td>
 <td align="center"><b>≤&nbsp;0.002</b><br><sub>斜率不超过&nbsp;0.1&nbsp;的线性渐变<br>与&nbsp;3D&nbsp;FDTD&nbsp;的功率传输之差</sub></td>
-<td align="center"><b>11&nbsp;族&nbsp;·&nbsp;7229&nbsp;个截面</b><br><sub>薄膜铌酸锂&nbsp;400、600&nbsp;nm<br>薄膜钽酸锂&nbsp;600&nbsp;nm</sub></td>
+<td align="center"><b>12&nbsp;族&nbsp;·&nbsp;8012&nbsp;个截面</b><br><sub>薄膜铌酸锂&nbsp;400、600&nbsp;nm<br>薄膜钽酸锂&nbsp;600&nbsp;nm</sub></td>
 <td align="center"><b>只依赖&nbsp;NumPy</b><br><sub>设计器件时<br>不调用求解器</sub></td>
 </tr>
 </table>
@@ -158,6 +158,7 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 | [`ln400_strip400_air_1550`](families/ln400_strip400_air_1550/) | LN&nbsp;400&nbsp;nm | 全刻蚀条 | 无 | 1550&nbsp;nm | 783&nbsp;×&nbsp;36 |
 | [`ln400_strip200_1310`](families/ln400_strip200_1310/) | LN&nbsp;400&nbsp;nm | 细条 ¹ | SiO₂ | 1310&nbsp;nm | 91&nbsp;×&nbsp;40 |
 | [`ln600_strip300_1550`](families/ln600_strip300_1550/) | LN&nbsp;600&nbsp;nm | 细条 ¹ | SiO₂ | 1550&nbsp;nm | 91&nbsp;×&nbsp;40 |
+| [`lt600_ridge_1310`](families/lt600_ridge_1310/) | LT&nbsp;600&nbsp;nm | 脊波导 | SiO₂ | 1310&nbsp;nm | 783&nbsp;×&nbsp;32 |
 | [`lt600_ridge_1550`](families/lt600_ridge_1550/) | LT&nbsp;600&nbsp;nm | 脊波导 | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
 
 - **薄膜**：LN 是 X 切薄膜铌酸锂，LT 是 X 切薄膜钽酸锂，后面的数是膜厚。所有族都沿晶体 Y 方向传播，埋氧层 4.7 µm，侧壁角 70°。
@@ -180,13 +181,13 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 | 材料 | 用在哪里 | 数据来源 | 1310&nbsp;nm | 1550&nbsp;nm |
 |---|---|---|---|---|
 | LiNbO₃ | LN 各族的薄膜 | Zelmon 等，Sellmeier 公式 | n<sub>o</sub>&nbsp;2.219967<br>n<sub>e</sub>&nbsp;2.145121 | n<sub>o</sub>&nbsp;2.211111<br>n<sub>e</sub>&nbsp;2.137560 |
-| LiTaO₃ | LT 族的薄膜 | Bond | — | n<sub>o</sub>&nbsp;2.11895<br>n<sub>e</sub>&nbsp;2.12280 |
+| LiTaO₃ | LT 族的薄膜 | Bond | n<sub>o</sub>&nbsp;2.12670<br>n<sub>e</sub>&nbsp;2.13036 | n<sub>o</sub>&nbsp;2.11895<br>n<sub>e</sub>&nbsp;2.12280 |
 | SiO₂ | 埋氧层、上包层 | Malitson，熔融石英的 Sellmeier 公式 | 1.446804 | 1.444024 |
 | Si | 衬底 | Palik，取自 Lumerical 材料库 | 3.506853 | 3.476380 |
 
 出处：D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997)；W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965)；I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965)。
 
-求解器：Ansys Lumerical MODE 2026 R1 的 FDE；例外是 `ln400_strip400_1310`、`ln400_strip400_air_1310`（MODE 2025 R2 的 FDE），以及 `ln400_strip200_1310`、`ln600_strip300_1550`（模式取自 MODE 2025 R2 的 EME 格模式）。每族只在一个波长求解。
+求解器：Ansys Lumerical MODE 2026 R1 的 FDE；例外是 `ln400_strip400_1310`、`ln400_strip400_air_1310`、`lt600_ridge_1310`（MODE 2025 R2 的 FDE），以及 `ln400_strip200_1310`、`ln600_strip300_1550`（模式取自 MODE 2025 R2 的 EME 格模式）。每族只在一个波长求解。
 
 例外：`ln600_strip300_1550` 的 SiO₂ 用的是常数 1.444（上表 1550&nbsp;nm 的值取三位小数，低 0.000024）。
 
