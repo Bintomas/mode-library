@@ -25,7 +25,7 @@
 <tr>
 <td align="center"><b>约&nbsp;4&nbsp;万倍</b><br><sub>同一根渐变扫&nbsp;19&nbsp;个长度<br>EME&nbsp;4&nbsp;小时&nbsp;45&nbsp;分，本项目&nbsp;0.43&nbsp;s</sub></td>
 <td align="center"><b>≤&nbsp;0.002</b><br><sub>斜率不超过&nbsp;0.1&nbsp;的线性渐变<br>与&nbsp;3D&nbsp;FDTD&nbsp;的功率传输之差</sub></td>
-<td align="center"><b>12&nbsp;族&nbsp;·&nbsp;8012&nbsp;个截面</b><br><sub>薄膜铌酸锂&nbsp;400、600&nbsp;nm<br>薄膜钽酸锂&nbsp;600&nbsp;nm</sub></td>
+<td align="center"><b>13&nbsp;族&nbsp;·&nbsp;8795&nbsp;个截面</b><br><sub>薄膜铌酸锂&nbsp;400、600&nbsp;nm<br>薄膜钽酸锂&nbsp;600&nbsp;nm</sub></td>
 <td align="center"><b>只依赖&nbsp;NumPy</b><br><sub>设计器件时<br>不调用求解器</sub></td>
 </tr>
 </table>
@@ -160,8 +160,9 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 | [`ln600_strip300_1550`](families/ln600_strip300_1550/) | LN&nbsp;600&nbsp;nm | 细条 ¹ | SiO₂ | 1550&nbsp;nm | 91&nbsp;×&nbsp;40 |
 | [`lt600_ridge_1310`](families/lt600_ridge_1310/) | LT&nbsp;600&nbsp;nm | 脊波导 | SiO₂ | 1310&nbsp;nm | 783&nbsp;×&nbsp;32 |
 | [`lt600_ridge_1550`](families/lt600_ridge_1550/) | LT&nbsp;600&nbsp;nm | 脊波导 | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
+| [`lt600_zcut_ridge_1550`](families/lt600_zcut_ridge_1550/) | LT&nbsp;600&nbsp;nm（Z&nbsp;切） | 脊波导 | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
 
-- **薄膜**：LN 是 X 切薄膜铌酸锂，LT 是 X 切薄膜钽酸锂，后面的数是膜厚。所有族都沿晶体 Y 方向传播，埋氧层 4.7 µm，侧壁角 70°。
+- **薄膜**：LN 是薄膜铌酸锂，LT 是薄膜钽酸锂，后面的数是膜厚。没有另外标注的都是 X 切（晶体 Z 轴在膜面内、垂直于波导）；标"Z 切"的是 Z 切薄膜（晶体 Z 轴垂直于膜面）。所有族都沿晶体 Y 方向传播，埋氧层 4.7 µm，侧壁角 70°。
 - **截面形状**：脊波导两侧留一层平板（LN 脊高 200 nm、平板 200 nm；LT 脊高 300 nm、平板 300 nm）；全刻蚀条把薄膜刻穿到埋氧层；细条是薄膜上半层整片去掉后、把剩下的一半刻穿到埋氧层，两侧不留平板（LN 400 条高 200 nm，LN 600 条高 300 nm）。
 - **上包层**：SiO₂ 上包层的顶面在薄膜原顶面以上 3 µm（LN 600 和 LT 为 1 µm）；"无"表示薄膜以上是空气。
 - **网格**：顶宽 0.18–8.00 µm，每 10 nm 一个截面。¹ 细条族不等间距（LN 400：0.2115–1.20 µm；LN 600：0.182–1.00 µm），只存 TE0 所在的那一类对称模式。

@@ -25,7 +25,7 @@ Solve the modes of each wafer stack and cross-section shape once and store them;
 <tr>
 <td align="center"><b>~40&nbsp;000×&nbsp;faster</b><br><sub>one&nbsp;taper,&nbsp;19&nbsp;lengths:<br>4&nbsp;h&nbsp;45&nbsp;min&nbsp;in&nbsp;EME,<br>0.43&nbsp;s&nbsp;here</sub></td>
 <td align="center"><b>≤&nbsp;0.002</b><br><sub>power&nbsp;difference&nbsp;from&nbsp;3D&nbsp;FDTD<br>for&nbsp;linear&nbsp;tapers,&nbsp;slope&nbsp;up&nbsp;to&nbsp;0.1</sub></td>
-<td align="center"><b>8012&nbsp;cross&#8209;sections</b><br><sub>12&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
+<td align="center"><b>8795&nbsp;cross&#8209;sections</b><br><sub>13&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
 <td align="center"><b>NumPy&nbsp;only</b><br><sub>no&nbsp;solver&nbsp;call<br>at&nbsp;design&nbsp;time</sub></td>
 </tr>
 </table>
@@ -160,8 +160,9 @@ Released families:
 | [`ln600_strip300_1550`](families/ln600_strip300_1550/) | LN&nbsp;600&nbsp;nm | thin strip ¹ | SiO₂ | 1550&nbsp;nm | 91&nbsp;×&nbsp;40 |
 | [`lt600_ridge_1310`](families/lt600_ridge_1310/) | LT&nbsp;600&nbsp;nm | ridge | SiO₂ | 1310&nbsp;nm | 783&nbsp;×&nbsp;32 |
 | [`lt600_ridge_1550`](families/lt600_ridge_1550/) | LT&nbsp;600&nbsp;nm | ridge | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
+| [`lt600_zcut_ridge_1550`](families/lt600_zcut_ridge_1550/) | LT&nbsp;600&nbsp;nm (Z&nbsp;cut) | ridge | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
 
-- **Film**: LN is X-cut thin-film lithium niobate, LT is X-cut thin-film lithium tantalate; the number is the film thickness. All families propagate along crystal Y, with a 4.7 µm buried oxide and 70° sidewalls.
+- **Film**: LN is thin-film lithium niobate, LT is thin-film lithium tantalate; the number is the film thickness. Families are X-cut (crystal Z in the film plane, across the waveguide) unless marked "Z cut" (crystal Z normal to the film). All families propagate along crystal Y, with a 4.7 µm buried oxide and 70° sidewalls.
 - **Cross-section**: a ridge keeps a slab on both sides (LN: 200 nm ridge on a 200 nm slab; LT: 300 nm ridge on a 300 nm slab); a strip is fully etched through the film down to the buried oxide; a thin strip is what remains after the upper half of the film is removed everywhere and the lower half is etched through, with no slab (200 nm tall on LN 400, 300 nm tall on LN 600).
 - **Top cladding**: the top of the SiO₂ cladding is 3 µm above the original film surface (1 µm for LN 600 and LT); "none" means air above the film.
 - **Grid**: top width 0.18–8.00 µm, one cross-section every 10 nm. ¹ The thin-strip families use non-uniform steps (LN 400: 0.2115–1.20 µm; LN 600: 0.182–1.00 µm) and keep only the symmetry class that contains TE0.
