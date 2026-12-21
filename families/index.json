@@ -255,6 +255,27 @@
       "n_modes": 32,
       "mode_set": "all",
       "checked_against": "3D FDTD"
+    },
+    {
+      "name": "lt600_zcut_ridge_1550",
+      "material": "LiTaO3",
+      "cut": "Z",
+      "propagation": "crystal Y",
+      "film_nm": 600,
+      "structure": "rib",
+      "core_nm": 300,
+      "slab_nm": 300,
+      "cladding": "SiO2",
+      "cladding_top_above_film_um": 1.0,
+      "box_um": 4.7,
+      "sidewall_deg": 70.0,
+      "wavelength_nm": 1550,
+      "width_um": [0.18, 8.0],
+      "width_step_um": 0.01,
+      "n_sections": 783,
+      "n_modes": 32,
+      "mode_set": "all",
+      "checked_against": "3D FDTD"
     }
   ]
 }
