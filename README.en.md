@@ -25,7 +25,7 @@ Solve the modes of each wafer stack and cross-section shape once and store them;
 <tr>
 <td align="center"><b>~40&nbsp;000×&nbsp;faster</b><br><sub>one&nbsp;taper,&nbsp;19&nbsp;lengths:<br>4&nbsp;h&nbsp;45&nbsp;min&nbsp;in&nbsp;EME,<br>0.43&nbsp;s&nbsp;here</sub></td>
 <td align="center"><b>≤&nbsp;0.002</b><br><sub>power&nbsp;difference&nbsp;from&nbsp;3D&nbsp;FDTD<br>for&nbsp;linear&nbsp;tapers,&nbsp;slope&nbsp;up&nbsp;to&nbsp;0.1</sub></td>
-<td align="center"><b>8795&nbsp;cross&#8209;sections</b><br><sub>13&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
+<td align="center"><b>8856&nbsp;cross&#8209;sections</b><br><sub>14&nbsp;families&nbsp;on&nbsp;thin&#8209;film<br>lithium&nbsp;niobate&nbsp;and&nbsp;tantalate</sub></td>
 <td align="center"><b>NumPy&nbsp;only</b><br><sub>no&nbsp;solver&nbsp;call<br>at&nbsp;design&nbsp;time</sub></td>
 </tr>
 </table>
@@ -161,11 +161,12 @@ Released families:
 | [`lt600_ridge_1310`](families/lt600_ridge_1310/) | LT&nbsp;600&nbsp;nm | ridge | SiO₂ | 1310&nbsp;nm | 783&nbsp;×&nbsp;32 |
 | [`lt600_ridge_1550`](families/lt600_ridge_1550/) | LT&nbsp;600&nbsp;nm | ridge | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
 | [`lt600_zcut_ridge_1550`](families/lt600_zcut_ridge_1550/) | LT&nbsp;600&nbsp;nm (Z&nbsp;cut) | ridge | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
+| [`lt600_zcut_strip280s20_1550`](families/lt600_zcut_strip280s20_1550/) | LT&nbsp;600&nbsp;nm (Z&nbsp;cut) | thin strip ¹ | SiO₂ | 1550&nbsp;nm | 61&nbsp;×&nbsp;80 |
 
 - **Film**: LN is thin-film lithium niobate, LT is thin-film lithium tantalate; the number is the film thickness. Families are X-cut (crystal Z in the film plane, across the waveguide) unless marked "Z cut" (crystal Z normal to the film). All families propagate along crystal Y, with a 4.7 µm buried oxide and 70° sidewalls.
-- **Cross-section**: a ridge keeps a slab on both sides (LN: 200 nm ridge on a 200 nm slab; LT: 300 nm ridge on a 300 nm slab); a strip is fully etched through the film down to the buried oxide; a thin strip is what remains after the upper half of the film is removed everywhere and the lower half is etched through, with no slab (200 nm tall on LN 400, 300 nm tall on LN 600).
+- **Cross-section**: a ridge keeps a slab on both sides (LN: 200 nm ridge on a 200 nm slab; LT: 300 nm ridge on a 300 nm slab); a strip is fully etched through the film down to the buried oxide; a thin strip is what remains after the upper half of the film is removed everywhere and the lower half is etched in turn: through to the oxide on LN 400 (200 nm tall) and LN 600 (300 nm tall), or 280 nm deep on Z-cut LT 600, which leaves a 20 nm layer on both sides.
 - **Top cladding**: the top of the SiO₂ cladding is 3 µm above the original film surface (1 µm for LN 600 and LT); "none" means air above the film.
-- **Grid**: top width 0.18–8.00 µm, one cross-section every 10 nm. ¹ The thin-strip families use non-uniform steps (LN 400: 0.2115–1.20 µm; LN 600: 0.182–1.00 µm) and keep only the symmetry class that contains TE0.
+- **Grid**: top width 0.18–8.00 µm, one cross-section every 10 nm. ¹ The thin-strip families use non-uniform steps (LN 400: 0.2115–1.20 µm; LN 600: 0.182–1.00 µm; Z-cut LT 600: 0.2025–1.00 µm). The two LN families keep only the symmetry class that contains TE0; the LT family keeps both classes, 40 modes each.
 <!-- families:end -->
 
 The layer stack, wavelength and width range of every family are listed in [`families/index.json`](families/index.json); use it to check whether the cross-section you need is already here.
@@ -188,7 +189,7 @@ The layer stack, wavelength and width range of every family are listed in [`fami
 
 References: D. E. Zelmon, D. L. Small, D. Jundt, *J. Opt. Soc. Am. B* **14**, 3319 (1997); W. L. Bond, *J. Appl. Phys.* **36**, 1674 (1965); I. H. Malitson, *J. Opt. Soc. Am.* **55**, 1205 (1965).
 
-Solver: the FDE solver of Ansys Lumerical MODE 2026 R1; exceptions: `ln400_strip400_1310`, `ln400_strip400_air_1310`, `lt600_ridge_1310` (MODE 2025 R2 FDE); `ln400_strip200_1310`, `ln600_strip300_1550` (modes taken from the EME cell modes of MODE 2025 R2). Each family is solved at a single wavelength.
+Solver: the FDE solver of Ansys Lumerical MODE 2026 R1; exceptions: `ln400_strip400_1310`, `ln400_strip400_air_1310`, `lt600_ridge_1310` (MODE 2025 R2 FDE); `ln400_strip200_1310`, `ln600_strip300_1550`, `lt600_zcut_strip280s20_1550` (modes taken from the EME cell modes of MODE 2025 R2). Each family is solved at a single wavelength.
 
 Exception: `ln600_strip300_1550` uses a constant 1.444 for SiO₂ (the 1550&nbsp;nm value above rounded to three decimals, lower by 0.000024).
 
@@ -274,6 +275,8 @@ Each family was compared again before release; the point-by-point numbers are in
 `ln400_strip200_1310` is compared on a three-segment taper (top width 0.21 → 0.30 → 0.60 → 1.20 µm) over 261 combinations of segment lengths: median difference 0.00038, all within 0.0049; within 0.0013 when the first two segments are both longer than 10 µm.
 
 `ln600_strip300_1550` is compared on a three-segment taper (top width 0.18 → 0.30 → 0.60 → 1.00 µm) over 267 combinations of segment lengths: median difference 0.00067, all within 0.0066; within 0.0046 when the first two segments are both longer than 10 µm.
+
+`lt600_zcut_strip280s20_1550` is compared on a two-segment taper (top width 0.20 → 0.35 → 1.00 µm) over 66 combinations of segment lengths: TE0 median difference 0.00032, all within 0.0014, within 0.00067 when the first segment is at least 40 µm and the second at least 20 µm; TM0 median difference 0.00079, all within 0.0018, within 0.0011 when the first segment is at least 40 µm and the second at least 20 µm.
 
 **`lt600_ridge_1550`** against 3D FDTD (core override mesh 40/20/20 nm): three linear tapers (0.50 → 4.00, 1.00 → 4.00, 0.18 → 1.00 µm), 4 lengths each, slopes 0.008–0.7. The difference grows with slope:
 
