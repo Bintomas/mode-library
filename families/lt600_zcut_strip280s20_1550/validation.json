@@ -1,0 +1,432 @@
+{
+ "wavelength_nm": 1550,
+ "library_settings": {
+  "clamp_negative_imag": true,
+  "propagation": "one section per EME cell; the dwell length of a section is the length of its cell",
+  "description": "相邻截面的共轭重叠矩阵换成最近酉矩阵后连乘，传播时把有效折射率的负虚部置零。"
+ },
+ "eme_settings": {
+  "solver": "Ansys Lumerical 2025 R2 Eigenmode Expansion Solver Version 7.26.4175 (Linux 64bit)，沿 x 传播，波长 1550 nm。",
+  "geometry": "两段线性渐变，顶宽 0.20 → 0.35 → 1.00 µm，后接 1.00 µm 直段 5 µm。各格的模式只求一次，各长度由改变两段的长度后重新传播得到。",
+  "cells": "两段各 30 格，直段 1 格，共 61 格；连续变化截面（CVCS）子单元法。",
+  "modes": "每格 40 个模式；TE0 和 TM0 各用一个模型，中面边界分别为反对称和对称。",
+  "boundaries": "竖直中面为对称或反对称边界，其余三边 12 层 PML。窗口横向 20.8 µm，竖直 −6.0 至 4.3 µm（0 为细条顶面）。",
+  "mesh": "底网格 40 nm，conformal variant 1；细条覆盖网格竖直 5 nm、横向 10 nm，20 nm 薄层竖直 5 nm。",
+  "energy_conservation": "none"
+ },
+ "channel_notes": "EME 的值取内部 S 矩阵里输出端基模对输入端基模的 |S|²；库外值取传输矩阵同一元素的 |T|²。TE0 是第 0 列，TM0 是第 40 列。",
+ "tapers": [
+  {
+   "widths_um": [
+    0.2,
+    0.35,
+    1.0
+   ],
+   "input_mode": "TE0",
+   "output_modes": [
+    "TE0"
+   ],
+   "eme_cells": 61,
+   "summary": {
+    "combinations": 66,
+    "segment_length_ranges_um": [
+     [
+      20.0,
+      300.0
+     ],
+     [
+      5.0,
+      150.0
+     ]
+    ],
+    "all": {
+     "count": 66,
+     "abs_delta_median": 0.00031671626023388466,
+     "abs_delta_max": 0.0013878409417609205
+    },
+    "first_segment_at_least_40um_and_second_at_least_20um": {
+     "count": 55,
+     "abs_delta_median": 0.00030127419927561405,
+     "abs_delta_max": 0.0006692317605114795
+    },
+    "the_rest": {
+     "count": 11,
+     "abs_delta_median": 0.0005423128271423439,
+     "abs_delta_max": 0.0013878409417609205
+    }
+   },
+   "comparison_note": "按总长排序后等间隔取出的组合，另加差最大的一组；lengths_um 是两段渐变各自的长度。",
+   "comparison": [
+    {
+     "lengths_um": [
+      20.0,
+      5.0
+     ],
+     "library": [
+      0.977766879807665
+     ],
+     "eme": [
+      0.976680288157122
+     ],
+     "delta_library_minus_eme": [
+      0.001086591650542923
+     ]
+    },
+    {
+     "lengths_um": [
+      100.0,
+      5.0
+     ],
+     "library": [
+      0.9749852429316962
+     ],
+     "eme": [
+      0.9735974019899353
+     ],
+     "delta_library_minus_eme": [
+      0.0013878409417609205
+     ]
+    },
+    {
+     "lengths_um": [
+      150.0,
+      5.0
+     ],
+     "library": [
+      0.9754214728524507
+     ],
+     "eme": [
+      0.9743702447384028
+     ],
+     "delta_library_minus_eme": [
+      0.0010512281140478974
+     ]
+    },
+    {
+     "lengths_um": [
+      125.0,
+      56.0
+     ],
+     "library": [
+      0.9983553947320627
+     ],
+     "eme": [
+      0.9986167079583907
+     ],
+     "delta_library_minus_eme": [
+      -0.00026131322632805265
+     ]
+    },
+    {
+     "lengths_um": [
+      125.0,
+      86.0
+     ],
+     "library": [
+      0.9988914424658019
+     ],
+     "eme": [
+      0.9991583043352082
+     ],
+     "delta_library_minus_eme": [
+      -0.00026686186940638734
+     ]
+    },
+    {
+     "lengths_um": [
+      185.0,
+      56.0
+     ],
+     "library": [
+      0.9983682052945512
+     ],
+     "eme": [
+      0.9986388451486471
+     ],
+     "delta_library_minus_eme": [
+      -0.00027063985409592206
+     ]
+    },
+    {
+     "lengths_um": [
+      125.0,
+      150.0
+     ],
+     "library": [
+      0.9990534558283026
+     ],
+     "eme": [
+      0.9994125040117853
+     ],
+     "delta_library_minus_eme": [
+      -0.00035904818348264644
+     ]
+    },
+    {
+     "lengths_um": [
+      260.0,
+      56.0
+     ],
+     "library": [
+      0.998544625846807
+     ],
+     "eme": [
+      0.9990175482341828
+     ],
+     "delta_library_minus_eme": [
+      -0.00047292238737572934
+     ]
+    },
+    {
+     "lengths_um": [
+      260.0,
+      86.0
+     ],
+     "library": [
+      0.999095639253493
+     ],
+     "eme": [
+      0.9995585034556466
+     ],
+     "delta_library_minus_eme": [
+      -0.00046286420215357893
+     ]
+    },
+    {
+     "lengths_um": [
+      300.0,
+      150.0
+     ],
+     "library": [
+      0.9991275880741705
+     ],
+     "eme": [
+      0.9997968198346819
+     ],
+     "delta_library_minus_eme": [
+      -0.0006692317605114795
+     ]
+    }
+   ]
+  },
+  {
+   "widths_um": [
+    0.2,
+    0.35,
+    1.0
+   ],
+   "input_mode": "TM0",
+   "output_modes": [
+    "TM0"
+   ],
+   "eme_cells": 61,
+   "summary": {
+    "combinations": 66,
+    "segment_length_ranges_um": [
+     [
+      20.0,
+      300.0
+     ],
+     [
+      5.0,
+      150.0
+     ]
+    ],
+    "all": {
+     "count": 66,
+     "abs_delta_median": 0.0007896563947472068,
+     "abs_delta_max": 0.0017153220488751453
+    },
+    "first_segment_at_least_40um_and_second_at_least_20um": {
+     "count": 55,
+     "abs_delta_median": 0.0007708082708771657,
+     "abs_delta_max": 0.0010176957669909559
+    },
+    "the_rest": {
+     "count": 11,
+     "abs_delta_median": 0.0015266522029073748,
+     "abs_delta_max": 0.0017153220488751453
+    }
+   },
+   "comparison_note": "按总长排序后等间隔取出的组合，另加差最大的一组；lengths_um 是两段渐变各自的长度。",
+   "comparison": [
+    {
+     "lengths_um": [
+      20.0,
+      5.0
+     ],
+     "library": [
+      0.9686159885204451
+     ],
+     "eme": [
+      0.9683914310524326
+     ],
+     "delta_library_minus_eme": [
+      0.0002245574680124207
+     ]
+    },
+    {
+     "lengths_um": [
+      100.0,
+      5.0
+     ],
+     "library": [
+      0.9766794718412907
+     ],
+     "eme": [
+      0.9751305049878504
+     ],
+     "delta_library_minus_eme": [
+      0.0015489668534403034
+     ]
+    },
+    {
+     "lengths_um": [
+      150.0,
+      5.0
+     ],
+     "library": [
+      0.9752536359729503
+     ],
+     "eme": [
+      0.973726983770043
+     ],
+     "delta_library_minus_eme": [
+      0.0015266522029073748
+     ]
+    },
+    {
+     "lengths_um": [
+      125.0,
+      56.0
+     ],
+     "library": [
+      0.9944736200631609
+     ],
+     "eme": [
+      0.9936792853404658
+     ],
+     "delta_library_minus_eme": [
+      0.0007943347226950781
+     ]
+    },
+    {
+     "lengths_um": [
+      125.0,
+      86.0
+     ],
+     "library": [
+      0.9954244060382008
+     ],
+     "eme": [
+      0.9946292165203294
+     ],
+     "delta_library_minus_eme": [
+      0.0007951895178713864
+     ]
+    },
+    {
+     "lengths_um": [
+      185.0,
+      56.0
+     ],
+     "library": [
+      0.9941675696599981
+     ],
+     "eme": [
+      0.9934731526667587
+     ],
+     "delta_library_minus_eme": [
+      0.0006944169932393551
+     ]
+    },
+    {
+     "lengths_um": [
+      125.0,
+      150.0
+     ],
+     "library": [
+      0.9960117660857815
+     ],
+     "eme": [
+      0.9952194351657402
+     ],
+     "delta_library_minus_eme": [
+      0.0007923309200412731
+     ]
+    },
+    {
+     "lengths_um": [
+      260.0,
+      56.0
+     ],
+     "library": [
+      0.9928292464428509
+     ],
+     "eme": [
+      0.9921531028786778
+     ],
+     "delta_library_minus_eme": [
+      0.000676143564173115
+     ]
+    },
+    {
+     "lengths_um": [
+      260.0,
+      86.0
+     ],
+     "library": [
+      0.9938495042573244
+     ],
+     "eme": [
+      0.9931576232328954
+     ],
+     "delta_library_minus_eme": [
+      0.0006918810244290752
+     ]
+    },
+    {
+     "lengths_um": [
+      300.0,
+      150.0
+     ],
+     "library": [
+      0.9939648703698943
+     ],
+     "eme": [
+      0.9932940591648817
+     ],
+     "delta_library_minus_eme": [
+      0.0006708112050126669
+     ]
+    },
+    {
+     "lengths_um": [
+      60.0,
+      5.0
+     ],
+     "library": [
+      0.9677471856393497
+     ],
+     "eme": [
+      0.9660318635904745
+     ],
+     "delta_library_minus_eme": [
+      0.0017153220488751453
+     ]
+    }
+   ]
+  }
+ ],
+ "independent_overlap_check": {
+  "interfaces_one_based": [
+   1,
+   30,
+   45,
+   60
+  ],
+  "max_abs_elementwise_difference": 6.661434232357921e-16,
+  "cross_class_overlap_max": 1.0493515912689895e-17,
+  "note": "用另一套独立写的代码从导出的模式场重算，两类对称模式都做；其余交界面的模式场没有保留。两类模式之间的重叠用第 1 和第 61 个截面的场算过。"
+ }
+}

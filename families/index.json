@@ -276,6 +276,27 @@
       "n_modes": 32,
       "mode_set": "all",
       "checked_against": "3D FDTD"
+    },
+    {
+      "name": "lt600_zcut_strip280s20_1550",
+      "material": "LiTaO3",
+      "cut": "Z",
+      "propagation": "crystal Y",
+      "film_nm": 600,
+      "structure": "rib",
+      "core_nm": 280,
+      "slab_nm": 20,
+      "cladding": "SiO2",
+      "cladding_top_above_film_um": 1.0,
+      "box_um": 4.7,
+      "sidewall_deg": 70.0,
+      "wavelength_nm": 1550,
+      "width_um": [0.2025, 1.0],
+      "width_step_um": null,
+      "n_sections": 61,
+      "n_modes": 80,
+      "mode_set": "all",
+      "checked_against": "Lumerical EME"
     }
   ]
 }

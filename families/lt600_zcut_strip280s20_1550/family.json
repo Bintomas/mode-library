@@ -1,0 +1,183 @@
+{
+  "format_version": 1,
+  "family": "lt600_zcut_strip280s20_1550",
+  "data_version": 1,
+  "description": "Z-cut LiTaO3 600 nm film, thin strip on a 20 nm residual layer: the upper 300 nm of the film is removed everywhere, the lower 300 nm is etched 280 nm deep on both sides of the strip, leaving 20 nm of LiTaO3 on the BOX; SiO2 top cladding, top width swept",
+  "wavelength_m": 1.55e-06,
+  "width_um": [
+    0.2025,
+    1.0
+  ],
+  "width_step_um": "non-uniform",
+  "width_grid_um": [
+    {
+      "from": 0.2025,
+      "to": 0.3475,
+      "step": 0.005,
+      "sections": 30
+    },
+    {
+      "from": 0.360833,
+      "to": 0.989167,
+      "step": 0.021667,
+      "sections": 30
+    },
+    {
+      "from": 1.0,
+      "to": 1.0,
+      "step": null,
+      "sections": 1
+    }
+  ],
+  "n_sections": 61,
+  "n_modes": 80,
+  "mode_set": "both mirror-symmetry classes, 40 modes each: columns 0-39 anti-symmetric boundary on the vertical mid-plane (contains TE0), columns 40-79 symmetric boundary (contains TM0 and TE1)",
+  "mode_columns": "solver native order inside each class (not tracked across sections, no phase normalisation); column 0 is TE0 and column 40 is TM0 in every section",
+  "lt_axes": "propagation = crystal Y (n_o); horizontal = crystal X (n_o); vertical = crystal Z (n_e)",
+  "lt_xyz": [
+    2.11895,
+    2.11895,
+    2.1228
+  ],
+  "lt_xyz_order": "propagation, horizontal, vertical",
+  "lt_material_reference": "W. L. Bond, J. Appl. Phys. 36, 1674 (1965)",
+  "oxide_index": [
+    1.444023621703261,
+    0.0
+  ],
+  "oxide_source": "Malitson 1965 Sellmeier at 1550 nm (constant index)",
+  "silicon_index": [
+    3.4763795526495227,
+    0.0
+  ],
+  "silicon_note": "Si (Silicon) - Palik; the top 1.0 um of the substrate is inside the solver window",
+  "above_cladding": {
+    "material": "air",
+    "index": 1.0
+  },
+  "layers_um": {
+    "reference": "vertical position 0 is the top face of the strip",
+    "Si": {
+      "vertical": [
+        -6.0,
+        -5.0
+      ],
+      "note": "substrate, continues below the window"
+    },
+    "BOX": {
+      "material": "SiO2",
+      "vertical": [
+        -5.0,
+        -0.3
+      ],
+      "thickness": 4.7
+    },
+    "residual_layer": {
+      "material": "LiTaO3",
+      "vertical": [
+        -0.3,
+        -0.28
+      ],
+      "thickness": 0.02
+    },
+    "strip": {
+      "material": "LiTaO3",
+      "vertical": [
+        -0.28,
+        0.0
+      ],
+      "thickness": 0.28,
+      "sidewall_deg": 70.0,
+      "bottom_minus_top_width": 0.2038233311890734,
+      "width_parameter": "top width"
+    },
+    "cladding": {
+      "material": "SiO2",
+      "vertical": [
+        -0.28,
+        1.3
+      ],
+      "note": "fills the etched region on both sides of the strip"
+    },
+    "air": {
+      "vertical": [
+        1.3,
+        4.3
+      ]
+    }
+  },
+  "sidewall_deg": 70.0,
+  "solver": {
+    "origin": "cell modes of two solved Lumerical MODE EME models of the same structure (solver type 3D: X Prop, CVCS subcells), one per symmetry class; each section is one EME cell and its modes belong to the width at the cell centre",
+    "engine": "Ansys Lumerical 2025 R2 Eigenmode Expansion Solver Version 7.26.4175 (Linux 64bit)",
+    "vertical_window_um": [
+      -6.0,
+      4.3
+    ],
+    "horizontal_span_um": 20.8,
+    "vertical_min_bc": "PML",
+    "vertical_max_bc": "PML",
+    "horizontal_min_bc": "Anti-Symmetric (columns 0-39) or Symmetric (columns 40-79) mid-plane",
+    "horizontal_max_bc": "PML",
+    "pml_layers": 12,
+    "base_mesh_um": 0.04,
+    "min_mesh_step_um": 0.005,
+    "grading_factor": 1.4142135623730951,
+    "mesh_refinement": "conformal variant 1",
+    "energy_conservation": "none"
+  },
+  "mesh": {
+    "strip_override": {
+      "vertical_um": [
+        -0.32,
+        0.02
+      ],
+      "horizontal_span_um": 1.5,
+      "d_vertical_um": 0.005,
+      "d_horizontal_um": 0.01
+    },
+    "residual_layer_override": {
+      "vertical_um": [
+        -0.32,
+        -0.27
+      ],
+      "d_vertical_um": 0.005
+    }
+  },
+  "analysis": {
+    "wavelength": 1.55e-06,
+    "number_of_modes_per_cell": 40
+  },
+  "field_grid": {
+    "vertical": {
+      "samples": 348,
+      "bounds_um": [
+        -6.439999999999996,
+        4.740000000000005
+      ]
+    },
+    "horizontal": {
+      "samples": 663,
+      "bounds_um": [
+        -10.83863636363592,
+        10.83863636363592
+      ]
+    },
+    "identical_for_all_sections": true
+  },
+  "array_definitions": {
+    "te_fraction": "integrated |E_horizontal|^2 / (|E_horizontal|^2 + |E_vertical|^2)",
+    "local_fraction": "transverse E energy inside the box vertical [-0.8, 0.5] um, |horizontal| <= 0.8 um, divided by the total over the field grid",
+    "ridge_fraction": "local_fraction for modes with Re(neff) above the oxide index; 0 for every other mode (cladding, substrate and PML modes)",
+    "native_mode": "solver mode number in the cell, starting at 1; 40 is added in the second symmetry class",
+    "overlap_conj": "rows = wider section, columns = narrower section; conjugate symmetric power overlap divided by sqrt(|p_wider p_narrower|); blocks between the two symmetry classes are zero by symmetry"
+  },
+  "generator": "The model-building script is not published. The data were exported from the solved models without re-solving; solver settings above are read back from the models.",
+  "generated_at": "2026-12-23T01:05:04+08:00",
+  "sha256": {
+    "sections.npz": "926970cc7659984068b851987d698367553517a9bab73f28f211601973a9b079",
+    "overlaps.npz": "c4af85ceb06db24dcb4d80e26526bd32cd6a435dfc45ddecae28a7bebab919e0",
+    "README.md": "2a66db9dad96b3a5521b7f8e062ff990be7ca96c5eb974379a7fe6a7c7034b17",
+    "validation.json": "f847717a39d7f437c890c5cda4e69c9c912b901a95c4cd84a4c3564e00ae78ad"
+  }
+}
