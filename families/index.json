@@ -297,6 +297,28 @@
       "n_modes": 80,
       "mode_set": "all",
       "checked_against": "Lumerical EME"
+    },
+    {
+      "name": "ln400_strip200_clad1_1310",
+      "material": "LiNbO3",
+      "cut": "X",
+      "propagation": "crystal Y",
+      "film_nm": 400,
+      "structure": "strip",
+      "core_nm": 200,
+      "slab_nm": 0,
+      "cladding": "SiO2",
+      "cladding_top_above_film_um": 1.0,
+      "box_um": 4.7,
+      "sidewall_deg": 70.0,
+      "wavelength_nm": 1310,
+      "width_um": [0.2016666667, 1.2],
+      "width_step_um": null,
+      "n_sections": 91,
+      "n_modes": 40,
+      "mode_set": "TE0 symmetry class",
+      "checked_against": "Lumerical EME",
+      "note": "The upper 200 nm of the film is removed everywhere; the strip is the remaining 200 nm etched through to the BOX. Same strip as ln400_strip200_1310, with 1 um instead of 3 um of top cladding."
     }
   ]
 }
