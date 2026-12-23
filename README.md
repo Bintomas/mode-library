@@ -157,7 +157,7 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 | [`ln400_strip400_1550`](families/ln400_strip400_1550/) | LN&nbsp;400&nbsp;nm | 全刻蚀条 | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;36 |
 | [`ln400_strip400_air_1550`](families/ln400_strip400_air_1550/) | LN&nbsp;400&nbsp;nm | 全刻蚀条 | 无 | 1550&nbsp;nm | 783&nbsp;×&nbsp;36 |
 | [`ln400_strip200_1310`](families/ln400_strip200_1310/) | LN&nbsp;400&nbsp;nm | 细条 ¹ | SiO₂ | 1310&nbsp;nm | 91&nbsp;×&nbsp;40 |
-| [`ln400_strip200_clad1_1310`](families/ln400_strip200_clad1_1310/) | LN&nbsp;400&nbsp;nm | 细条 ¹ | SiO₂（1&nbsp;µm） | 1310&nbsp;nm | 91&nbsp;×&nbsp;40 |
+| [`ln400_strip200_clad1_1310`](families/ln400_strip200_clad1_1310/) | LN&nbsp;400&nbsp;nm | 细条 ¹ | SiO₂&nbsp;² | 1310&nbsp;nm | 91&nbsp;×&nbsp;40 |
 | [`ln600_strip300_1550`](families/ln600_strip300_1550/) | LN&nbsp;600&nbsp;nm | 细条 ¹ | SiO₂ | 1550&nbsp;nm | 91&nbsp;×&nbsp;40 |
 | [`lt600_ridge_1310`](families/lt600_ridge_1310/) | LT&nbsp;600&nbsp;nm | 脊波导 | SiO₂ | 1310&nbsp;nm | 783&nbsp;×&nbsp;32 |
 | [`lt600_ridge_1550`](families/lt600_ridge_1550/) | LT&nbsp;600&nbsp;nm | 脊波导 | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
@@ -166,7 +166,7 @@ power = family.power(matrix, 1.00, "TM0", 4.00, "TE1")
 
 - **薄膜**：LN 是薄膜铌酸锂，LT 是薄膜钽酸锂，后面的数是膜厚。没有另外标注的都是 X 切（晶体 Z 轴在膜面内、垂直于波导）；标"Z 切"的是 Z 切薄膜（晶体 Z 轴垂直于膜面）。所有族都沿晶体 Y 方向传播，埋氧层 4.7 µm，侧壁角 70°。
 - **截面形状**：脊波导两侧留一层平板（LN 脊高 200 nm、平板 200 nm；LT 脊高 300 nm、平板 300 nm）；全刻蚀条把薄膜刻穿到埋氧层；细条是薄膜上半层整片去掉后、再把剩下的一半往下刻：LN 400（条高 200 nm）和 LN 600（条高 300 nm）刻穿到埋氧层，LT 600 Z 切的条高 280 nm、两侧留 20 nm 薄层。
-- **上包层**：SiO₂ 上包层的顶面在薄膜原顶面以上 3 µm（LN 600、LT 和表里标了 1 µm 的一族为 1 µm）；"无"表示薄膜以上是空气。
+- **上包层**：SiO₂ 上包层的顶面在薄膜原顶面以上 3 µm（LN 600、LT 和标 ² 的一族为 1 µm）；"无"表示薄膜以上是空气。
 - **网格**：顶宽 0.18–8.00 µm，每 10 nm 一个截面。¹ 细条族不等间距（LN 400：包层 3 µm 的 0.2115–1.20 µm，包层 1 µm 的 0.2017–1.20 µm；LN 600：0.182–1.00 µm；LT 600 Z 切：0.2025–1.00 µm）。LN 的三族只存 TE0 所在的那一类对称模式；LT 的这一族两类都存，各 40 个。
 <!-- families:end -->
 

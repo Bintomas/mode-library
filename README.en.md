@@ -157,7 +157,7 @@ Released families:
 | [`ln400_strip400_1550`](families/ln400_strip400_1550/) | LN&nbsp;400&nbsp;nm | strip | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;36 |
 | [`ln400_strip400_air_1550`](families/ln400_strip400_air_1550/) | LN&nbsp;400&nbsp;nm | strip | none | 1550&nbsp;nm | 783&nbsp;×&nbsp;36 |
 | [`ln400_strip200_1310`](families/ln400_strip200_1310/) | LN&nbsp;400&nbsp;nm | thin strip ¹ | SiO₂ | 1310&nbsp;nm | 91&nbsp;×&nbsp;40 |
-| [`ln400_strip200_clad1_1310`](families/ln400_strip200_clad1_1310/) | LN&nbsp;400&nbsp;nm | thin strip ¹ | SiO₂ (1&nbsp;µm) | 1310&nbsp;nm | 91&nbsp;×&nbsp;40 |
+| [`ln400_strip200_clad1_1310`](families/ln400_strip200_clad1_1310/) | LN&nbsp;400&nbsp;nm | thin strip ¹ | SiO₂&nbsp;² | 1310&nbsp;nm | 91&nbsp;×&nbsp;40 |
 | [`ln600_strip300_1550`](families/ln600_strip300_1550/) | LN&nbsp;600&nbsp;nm | thin strip ¹ | SiO₂ | 1550&nbsp;nm | 91&nbsp;×&nbsp;40 |
 | [`lt600_ridge_1310`](families/lt600_ridge_1310/) | LT&nbsp;600&nbsp;nm | ridge | SiO₂ | 1310&nbsp;nm | 783&nbsp;×&nbsp;32 |
 | [`lt600_ridge_1550`](families/lt600_ridge_1550/) | LT&nbsp;600&nbsp;nm | ridge | SiO₂ | 1550&nbsp;nm | 783&nbsp;×&nbsp;32 |
@@ -166,7 +166,7 @@ Released families:
 
 - **Film**: LN is thin-film lithium niobate, LT is thin-film lithium tantalate; the number is the film thickness. Families are X-cut (crystal Z in the film plane, across the waveguide) unless marked "Z cut" (crystal Z normal to the film). All families propagate along crystal Y, with a 4.7 µm buried oxide and 70° sidewalls.
 - **Cross-section**: a ridge keeps a slab on both sides (LN: 200 nm ridge on a 200 nm slab; LT: 300 nm ridge on a 300 nm slab); a strip is fully etched through the film down to the buried oxide; a thin strip is what remains after the upper half of the film is removed everywhere and the lower half is etched in turn: through to the oxide on LN 400 (200 nm tall) and LN 600 (300 nm tall), or 280 nm deep on Z-cut LT 600, which leaves a 20 nm layer on both sides.
-- **Top cladding**: the top of the SiO₂ cladding is 3 µm above the original film surface (1 µm for LN 600, LT and the family marked 1 µm in the table); "none" means air above the film.
+- **Top cladding**: the top of the SiO₂ cladding is 3 µm above the original film surface (1 µm for LN 600, LT and the family marked ²); "none" means air above the film.
 - **Grid**: top width 0.18–8.00 µm, one cross-section every 10 nm. ¹ The thin-strip families use non-uniform steps (LN 400: 0.2115–1.20 µm with 3 µm cladding, 0.2017–1.20 µm with 1 µm cladding; LN 600: 0.182–1.00 µm; Z-cut LT 600: 0.2025–1.00 µm). The three LN families keep only the symmetry class that contains TE0; the LT family keeps both classes, 40 modes each.
 <!-- families:end -->
 
