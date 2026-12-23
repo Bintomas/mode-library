@@ -278,11 +278,13 @@ Each family was compared again before release; the point-by-point numbers are in
 
 `lt600_zcut_strip280s20_1550` is compared on a two-segment taper (top width 0.20 → 0.35 → 1.00 µm) over 66 combinations of segment lengths: TE0 median difference 0.00032, all within 0.0014, within 0.00067 when the first segment is at least 40 µm and the second at least 20 µm; TM0 median difference 0.00079, all within 0.0018, within 0.0011 when the first segment is at least 40 µm and the second at least 20 µm.
 
-**`lt600_ridge_1550`** against 3D FDTD (core override mesh 40/20/20 nm): three linear tapers (0.50 → 4.00, 1.00 → 4.00, 0.18 → 1.00 µm), 4 lengths each, slopes 0.008–0.7. The difference grows with slope:
+**The three thin-film lithium tantalate ridge families** against 3D FDTD (core override mesh 40/20/20 nm): three linear tapers (0.50 → 4.00, 1.00 → 4.00, 0.18 → 1.00 µm), 4 lengths each, slopes 0.008–0.7. The difference grows with slope; the table gives the largest difference over all channels in each slope range:
 
-| Slope | ≤&nbsp;0.09 | 0.15–0.175 | 0.30–0.35 | 0.60–0.70 |
+| Family (by slope) | ≤&nbsp;0.09 | 0.15–0.175 | 0.30–0.35 | 0.60–0.70 |
 |---|---|---|---|---|
-| Largest difference | 0.0019 | 0.0066 | 0.020 | 0.037 |
+| `lt600_ridge_1310` | 0.0020 | 0.011 | 0.025 | 0.048 |
+| `lt600_ridge_1550` | 0.0019 | 0.0066 | 0.020 | 0.037 |
+| `lt600_zcut_ridge_1550` | 0.0018 | 0.0064 | 0.019 | 0.037 |
 <!-- validation:end -->
 
 <table>
